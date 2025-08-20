@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Funcionário</title>
+<link href="stylefun.css" rel="stylesheet"/>
+</head>
+<body>
+    
+<div class="cabecalho">
+<div class="logo-area">
+<img alt="Logo YUCAMIPA" class="logo" src="imagens/logoyucamipa.png"/>
+<h1>YUCAMIPA</h1>
+</div>
+<div class="perfil-container">
+<div class="botoes-perfil-header">
+<button class="botao" id="botao-perfil" type="button">
+<img alt="Perfil" class="perfil" src="imagens/fotosilsil.png"/> Perfil
+    </button>
+<button class="botao icone" id="botao-notificacao" title="Enviar alerta de atraso" type="button">🔔</button>
+</div>
+<!-- OBS: class deve ser 'perfil-dropdown' pra combinar com o CSS -->
+<div aria-hidden="true" class="perfil-dropdown" id="perfilDropdown">
+<div class="perfil-info">
+<p><img alt="Perfil" class="perfilfoto" src="imagens/fotosilsil.png"/></p>
+<p><strong>Gestor:</strong> Silvana Lyrio</p>
+<p><strong>Matrícula:</strong> 010203</p>
+<p><strong>Cargo:</strong> Gestor de qualidade</p>
+<button class="btn-sair" id="botao-sair" type="button">Sair</button>
+</div>
+</div>
+</div>
+</div>
+<div class="sidebar">
+<h2>Dashboard Gestor</h2>
+<a href="#" onclick="mostrarTela('onthejob')">📍ON THE JOB</a>
+<a href="#" onclick="mostrarTela('documentos')">📝Documentação</a>
+<div class="sidebar-inferior">
+<a href="#" onclick="abrirModalAdicionarFuncionario()">➕ Adicionar Funcionário</a>
+<a href="#" onclick="abrirModalSuporte()">🎧 Suporte</a>
+</div>
+</div>
+<!-- Modal de Suporte -->
+<div class="modal" id="modalSuporte">
+<div class="modal-conteudo">
+<span class="modal-fechar" onclick="fecharModalSuporte()">×</span>
+<h2>Formulário de Suporte</h2>
+<div class="form-suporte">
+<div class="form-group">
+<label for="funcionario">Funcionário:</label>
+<input id="funcionario" name="funcionario" type="text"/>
+</div>
+<div class="form-group">
+<label for="matricula">Matrícula:</label>
+<input id="matricula" name="matricula" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Seu e-mail:</label>
+<input id="email" name="email" type="email"/>
+</div>
+<div class="form-group">
+<label for="reclamacao">Reclamação:</label>
+<textarea id="reclamacao" name="reclamacao" rows="4"></textarea>
+</div>
+<button class="btn-submeter" onclick="submeterSuporte()">Submeter</button>
+</div>
+</div>
+</div>
+<div class="conteudo">
+<div class="subconteudo" id="onthejob" style="display:block">
+<div class="linha-perfis">
+<div class="caixa-perfil">
+<h2>Perfil do Funcionário</h2>
+<img class="fotoyudd" src="imagens/fotoyudd.png" style="width: 100px; height: 140px; border-radius: 50%;"/>
+<p><strong>Nome:</strong>Yudd Gabriel</p>
+<p><strong>Idade:</strong>24 anos</p>
+<p><strong>Matrícula:</strong>123456</p>
+<p><strong>Cargo:</strong>Supervisor de qualidade fabril</p>
+<p><strong>Setor:</strong>Controle de qualidade</p>
+<p><strong>Tempo de empresa:</strong>2 meses</p>
+<div class="botoes-perfil">
+<button onclick="mostrarSubAbaPerfil('conteudo-yudd-onthejob')">ON THE JOB</button>
+<button type="button" onclick="abrirCriacaoFormulario('conteudo-yudd-onthejob')">
+  ➕ Adicionar Formulário
+</button>
+</div>
+
+<!--onthejob do yudd-->
+<div class="subconteudo-perfil treino" data-id="integracao" id="conteudo-yudd-onthejob" style="display: none;">
+<div class="header-onthejob">
+<p>Área de treinamentos ON THE JOB para Yudd Gabriel.</p>
+</div>
+<details>
+<summary><strong>Integração ao Setor e à Cultura da Empresa</strong><div class="treino" data-id="treino1"><label><input id="integracao" name="treino1" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino2"><label><input id="integracao" name="treino2" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+<p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado1" type="checkbox" value="realizado1"/>Realizado com sucesso<input id="andamento1" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado2" type="checkbox" value="realizado2"/>Compreendeu a missão, visão e valores da empresa<br/>
+<input id="realizado3" type="checkbox" value="realizado3"/>Reconheceu a estrutura e o funcionamento do setor<br/>
+<input id="realizado4" type="checkbox" value="realizado4"/>Demonstrou interesse em se integrar à equipe<br/>
+<input id="realizado5" type="checkbox" value="realizado5"/>Conhece os canais de comunicação internos<br/>
+<input id="realizado6" type="checkbox" value="realizado6"/>Entendeu o papel do setor de Qualidade na empresa<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong></tbody></p><span id="display-dataassinatura1"></span><br/>
+<img id="img-assinatura-integracao" width="400" height="150" alt="Assinatura Integração">
+<p></p>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura1" width="400"></canvas>
+<button id="limpar-assinatura1">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Boas Práticas de Fabricação(BPF)</strong><div class="treino" data-id="treino3"><label><input name="treino3" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino4"><label><input name="treino4" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado2" type="checkbox" value="realizado2"/>Realizado com sucesso<input id="andamento1" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td><strong>Objetivo:</strong></td>
+<td>Capacitar o colaborador nas práticas essenciais de higiene pessoal, ambiental e operacional para garantir a segurança e qualidade dos alimentos produzidos.</td>
+<p></p>
+<td>Conteúdo:</td>
+<li>Higiene pessoal e ambiental</li>
+<li>Procedimentos de limpeza e sanitização</li>
+<li>Controle de pragas</li>
+<li>Condutas para evitar contaminação cruzada</li>
+<li>Regras de vestimenta e comportamento</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>✅ FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>🟥 ISO 45001</li>
+<p></p>
+<tbody class="treino" data-id="bpf"><div class="status-area"></div>
+<strong><em>Assinatura do Funcionário:</em></strong><span id="display-dataassinatura2"></span>
+<br/>
+<img id="img-assinatura-bpf" width="400" height="150" alt="Assinatura BPF">
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura2" width="400"></canvas>
+<button id="limpar-assinatura2">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Segurança no Ambiente de Produção</strong><div class="treino" data-id="treino5"><label><input name="treino5" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino6"><label><input name="treino6" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado3" type="checkbox" value="realizado3"/>Realizado com sucesso<input id="andamento1" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Promover o conhecimento dos riscos presentes no ambiente produtivo e a adoção de medidas preventivas para garantir a segurança e saúde dos colaboradores.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td>
+<li>Identificação de riscos</li>
+<li>Procedimentos para prevenção de acidentes</li>
+<li>Normas de segurança e sinalização</li>
+<li>Procedimentos em caso de emergência</li>
+<li>Equipamentos de segurança coletiva</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>🟥 FSSC 22000</li>
+<li>🟥 ISO 9001</li>
+<li>✅ ISO 45001</li>
+<p></p>
+<tbody class="treino" data-id="seguranca"><div class="status-area"></div>
+<strong><em>Assinatura do Funcionário:</em></strong><span id="display-dataassinatura3"></span>
+<br/>
+<img id="img-assinatura-seguranca" width="400" height="150" alt="Assinatura Segurança">
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura3" width="400"></canvas>
+<button id="limpar-assinatura3">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Uso de EPIs</strong><div class="treino" data-id="treino7"><label><input name="treino7" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino8"><label><input name="treino8" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado4" type="checkbox" value="realizado4"/>Realizado com sucesso<input id="andamento1" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Orientar sobre a correta utilização, conservação e obrigatoriedade dos Equipamentos de Proteção Individual para a prevenção de acidentes.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td>
+<li>Tipos de EPIs e suas finalidades</li>
+<li>Uso correto e conservação</li>
+<li>Responsabilidade dos usuários e da empresa</li>
+<li>Procedimentos para substituição</li>
+<li>Impactos da não utilização</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>(SITUACIONAL) FSSC 22000</li>
+<li>(SITUACIONAL) ISO 9001</li>
+<li>✅ ISO 45001</li>
+<p></p>
+<tbody class="treino" data-id="epis"><div class="status-area"><div>
+<strong><em>Assinatura do Funcionário:</em></strong><span id="display-dataassinatura4"></span>
+<br/>
+<img id="img-assinatura-epis" width="400" height="150" alt="Assinatura EPIs">
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura4" width="400"></canvas>
+<button id="limpar-assinatura4">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>FSSC 22000</strong><div class="treino" data-id="treino9"><label><input name="treino9" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino10"><label><input name="treino10" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Garantir a segurança dos alimentos em toda cadeia produtiva.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Evitar contaminação física, química ou biológica dos alimentos por contato com o colaborador, roupas ou objetos pessoais.</td>
+<p></p>
+<td><strong>EPIs comuns na FSSC 22000:</strong></td><br/>
+<input type="checkbox" id="realizado7" disabled>Touca ou rede para cabelo e barba<br/>
+<input type="checkbox" id="realizado8" disabled>Máscara facial (descartável ou reutilizável)<br/>
+<input type="checkbox" id="realizado9" disabled>Avental (impermeável ou descartável)<br/>
+<input type="checkbox" id="realizado10" disabled>Luvas descartáveis<br/>
+<input type="checkbox" id="realizado11" disabled>Protetores de calçado / Botas sanitárias<br/>
+<input type="checkbox" id="realizado12" disabled>Óculos de proteção (quando necessário, em áreas com risco químico ou de respingo)<br/>
+<p></p>
+<tbody class="treino" data-id="fssc"><div class="status-area"></div>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox" id="confirmo1"> Sim
+<input type="checkbox" id="naoconfirmo1"> Não
+    <p></p>
+    <span id="dataassinatura5"></span>
+<br/>
+<strong><em>Assinatura funcionário:</em></strong>
+<p></p>
+<img id="img-assinatura-fssc" width="400" height="150" alt="Assinatura FSSC">
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura5" width="400"></canvas>
+<button id="limpar-assinatura5">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>ISO 9001</strong><div class="treino" data-id="treino11"><label><input name="treino11" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino12"><label><input name="treino12" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Garantir a padronização, rastreabilidade e melhoria contínua nos processos e produtos.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>EPIs garantem que o operador possa realizar suas tarefas de forma segura e precisa, reduzindo erros operacionais, evitam contaminações ou danos a produtos durante etapas críticas de produção ou inspeção e demonstram conformidade com práticas padronizadas, reforçando a confiabilidade do sistema de gestão da qualidade.</td>
+<p></p>
+<td><strong>EPIs comuns na ISO 9001(quando aplicável)</strong></td><br/>
+<input type="checkbox" id="realizado13" disabled>Luva (para manuseio de materiais)<br/>
+<input type="checkbox" id="realizado14" disabled>Óculos de segurança (para processos laboratoriais ou industriais)<br/>
+<input type="checkbox" id="realizado15" disabled>Protetores auditivos (em ambientes ruidosos)<br/>
+<input type="checkbox" id="realizado16" disabled>Máscaras (para ambientes com poeira ou vapores)<br/>
+<input type="checkbox" id="realizado17" disabled>Calçados de segurança<br/>
+<input type="checkbox" id="realizado18" disabled>Óculos de proteção (quando necessário, em áreas com risco químico ou de respingo)<br/>
+<p></p>
+<tbody class="treino" data-id="iso9001"><div class="status-area"></div>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox" id="confirmo2"> Sim
+<input type="checkbox" id="naoconfirmo2"> Não
+    <p></p>
+<span id="display-dataassinatura6"></span>
+<br>
+<strong><em>Assinatura do Funcionário:</em></strong>
+<p></p>
+<img id="img-assinatura-iso9001" width="400" height="150" alt="Assinatura ISO 9001">
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura6" width="400"></canvas>
+<button id="limpar-assinatura6">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>ISO 45001</strong><div class="treino" data-id="treino13"><label><input name="treino13" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino14"><label><input name="treino14" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Reduzir riscos e melhorar o desempenho da saúde e segurança no ambiente de trabalho.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Atuam como barreiras diretas entre o trabalhador e os riscos identificados (físicos, químicos, mecânicos, etc.), refletem o comprometimento da empresa com a integridade física dos trabalhadores e a conformidade legal.</td>
+<p></p>
+<td><strong>EPIs comuns na ISO 45001</strong></td><br/>
+<input type="checkbox" id="realizado19" disabled>Capacete de segurança<br/>
+<input type="checkbox" id="realizado20" disabled>Protetor auditivo (conchas ou plugs)<br/>
+<input type="checkbox" id="realizado21" disabled>Óculos de proteção<br/>
+<input type="checkbox" id="realizado22" disabled>Máscaras com filtro (poeira, vapores, etc.)<br/>
+<input type="checkbox" id="realizado23" disabled>Luvas específicas (corte, calor, química)<br/>
+<input type="checkbox" id="realizado24" disabled>Calçados de segurança<br/>
+<input type="checkbox" id="realizado25" disabled>Cinto de segurança (para trabalho em altura)<br/>
+<input type="checkbox" id="realizado26" disabled>Roupas resistentes a fogo, eletricidade, ou produtos químicos<br/>
+<p></p>
+<tbody class="treino" data-id="iso45001"><div class="status-area"></div>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox" id="confirmo3"> Sim
+<input type="checkbox" id="naoconfirmo3"> Não
+<p></p>
+<span id="display-dataassinatura7"></span>
+<br/>
+<strong><em>Assinatura do Funcionário:</em></strong>
+<p></p>
+<img id="img-assinatura-iso45001" width="400" height="150" alt="Assinatura ISO 45001">
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura7" width="400"></canvas>
+<button id="limpar-assinatura7">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>Conceito de Rastreabilidade</strong><div class="treino" data-id="treino15"><label><input name="treino15" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino16"><label><input name="treino16" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado7" type="checkbox" value="realizado7"/>Realizado com sucesso<input id="andamento1" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Ensinar a rastrear todas as etapas da cadeia produtiva, assegurando controle e segurança no produto final.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td><br/>
+<li>Princípios da rastreabilidade</li>
+<li>Sistemas e registror utilizados</li>
+<li>Identificação de lote e loteamento</li>
+<li>Procedimentos para recall</li>
+<li>Relatórios e auditorias de rastreabilidade</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>✅ FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>🟥 ISO 45001</li>
+<p></p>
+<tbody class="treino" data-id="rastreabilidade"><div class="status-area"></div>
+<strong><em>Assinatura do Funcionário:</em></strong><span id="display-dataassinatura8"></span>
+<br/>
+<img id="img-assinatura-rastreabilidade" width="400" height="150" alt="Assinatura Rastreabilidade">
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura8" width="400"></canvas>
+<button id="limpar-assinatura8">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Avaliação Final de Aptidão</strong><div class="treino" data-id="treino17"><label><input name="treino17" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino18"><label><input name="treino18" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao" type="date"/></td>
+<td>Duração Estimada:<input id="duracao" size="1" text=""/></td>Horas<input id="duracao" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado18" type="checkbox" value="realizado18"/>Realizado com sucesso<input id="andamento1" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado97" type="checkbox" value="realizado97"/>Demonstrou domínio das atividades<br/>
+<input id="realizado98" type="checkbox" value="realizado98"/>Executou tarefas com autonomia<br/>
+<input id="realizado99" type="checkbox" value="realizado99"/>Manteve organização<br/>
+<input id="realizado100" type="checkbox" value="realizado100"/>Respondeu bem a imprevistos<br/>
+<input id="realizado101" type="checkbox" value="realizado101"/>Está apto a atuar na função com confiança<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura9" width="400"></canvas>
+<button id="limpar-assinatura9">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+</div>
+</div>
+<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<!--perfil segundo funcionario-->
+<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<div class="caixa-perfil">
+<h2>Perfil do Funcionário</h2>
+<img class="fotoyudd" src="imagens/fotowellington.png" style="width: 100px; height: 140px; border-radius: 50%;"/>
+<p><strong>Nome:</strong>Wellington Lamoglio Broquá Gouvêa</p>
+<p><strong>Idade:</strong>22 anos</p>
+<p><strong>Matrícula:</strong>654321</p>
+<p><strong>Cargo:</strong>Assistente de produção</p>
+<p><strong>Setor:</strong>Produção</p>
+<p><strong>Tempo de empresa:</strong>1 mês</p>
+<div class="botoes-perfil">
+<button onclick="mostrarSubAbaPerfil('conteudo-wellington-onthejob')">ON THE JOB</button>
+<button type="button" onclick="abrirCriacaoFormulario('conteudo-wellington-onthejob')">
+  ➕ Adicionar Formulário
+</button>
+</div>
+
+<!-- Conteúdo ON THE JOB do Wellington -->
+<div class="subconteudo-perfil treino" data-id="onthejob" id="conteudo-wellington-onthejob" style="display: none;">
+<div class="header-onthejob">
+<p>Área de treinamentos ON THE JOB para Wellington Lamoglio Broquá Gouvêa.</p>
+</div>
+<details>
+<summary><strong>Integração ao Setor e à Cultura da Empresa</strong><div class="treino" data-id="treino19"><label><input name="treino19" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino20"><label><input name="treino20" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado19_gabriel_gabriel" type="checkbox" value="realizado19"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup_gabriel_gabriel" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado102_gabriel_gabriel" type="checkbox" value="realizado102"/>Compreendeu a missão, visão e valores da empresa<br/>
+<input id="realizado103_gabriel_gabriel" type="checkbox" value="realizado103"/>Reconheceu a estrutura e a liderança do setor<br/>
+<input id="realizado104_gabriel_gabriel" type="checkbox" value="realizado104"/>Demonstrou interesse na equipe e função<br/>
+<input id="realizado105_gabriel_gabriel" type="checkbox" value="realizado105"/>Conhece os canais de comunicação<br/>
+<input id="realizado106_gabriel_gabriel" type="checkbox" value="realizado106"/>Compreendeu o papel da produção na empresa<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup_gabriel_gabriel" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinaturaintegracaowl" width="400"></canvas>
+<button id="limpar-assinaturaintegracaowl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura10" width="400"></canvas>
+<button id="limpar-assinatura10">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Boas Práticas de Fabricação(BPF)</strong><div class="treino" data-id="treino21"><label><input name="treino21" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino22"><label><input name="treino22" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado20_gabriel_gabriel" type="checkbox" value="realizado20"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Capacitar o colaborador nas práticas essenciais de higiene pessoal, ambiental e operacional para garantir a segurança e qualidade dos alimentos produzidos.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td><br/>
+<li>Higiene pessoal e ambiental</li>
+<li>Procedimentos de limpeza e sanitização</li>
+<li>Controle de pragas</li>
+<li>Condutas para evitar contaminação cruzada</li>
+<li>Regras de vestimenta e comportamento</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td><br/>
+<li>✅ FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>✅ ISO 45001</li>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinaturabpfwl" width="400"></canvas>
+<button id="limpar-assinaturabpfwl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura11" width="400"></canvas>
+<button id="limpar-assinatura11">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Segurança no Ambiente de Produção</strong><div class="treino" data-id="treino23"><label><input name="treino23" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino24"><label><input name="treino24" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado21_gabriel_gabriel" type="checkbox" value="realizado21"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Orientar sobre riscos presentes no ambiente produtivo e como preveni-los para garantir um local de trabalho seguro.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td><br/>
+<li>Identificação de riscos</li>
+<li>Prevenção de acidentes</li>
+<li>Sinalizações de segurança</li>
+<li>Condutas seguras no ambiente de trabalho</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>🟥 FSSC 22000</li>
+<li>🟥 ISO 9001</li>
+<li>✅ ISO 45001</li>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinaturasegurancawl" width="400"></canvas>
+<button id="limpar-assinaturasegurancawl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura12" width="400"></canvas>
+<button id="limpar-assinatura12">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Uso de EPIs</strong><div class="treino" data-id="treino25"><label><input name="treino25" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino26"><label><input name="treino26" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado22_gabriel_gabriel" type="checkbox" value="realizado22"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Ensinar a correta utilização, conservação e descarte dos Equipamentos de Proteção Individual.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td><br/>
+<li>Tipos de EPIs</li>
+<li>Como utilizar corretamente</li>
+<li>Responsabilidade do uso</li>
+<li>Armazenamento e troca de EPIs</li>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinaturaepiswl" width="400"></canvas>
+<button id="limpar-assinaturaepiswl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura13" width="400"></canvas>
+<button id="limpar-assinatura13">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>FSSC 22000</strong><div class="treino" data-id="treino27"><label><input name="treino27" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino28"><label><input name="treino28" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Garantir a segurança dos alimentos em toda cadeia produtiva.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Evitar contaminação física, química ou biológica dos alimentos por contato com o colaborador, roupas ou objetos pessoais.</td>
+<p></p>
+<td><strong>EPIs da FSSC 22000:</strong></td><br/>
+<input id="realizado7_gabriel_gabriel" type="checkbox" value="realizado7"/>Touca ou rede para cabelo e barba<br/>
+<input id="realizado8_gabriel_gabriel" type="checkbox" value="realizado8"/>Máscara facial (descartável ou reutilizável)<br/>
+<input id="realizado9_gabriel_gabriel" type="checkbox" value="realizado9"/>Avental (impermeável ou descartável)<br/>
+<input id="realizado10_gabriel_gabriel" type="checkbox" value="realizado10"/>Luvas descartáveis<br/>
+<input id="realizado11_gabriel_gabriel" type="checkbox" value="realizado11"/>Protetores de calçado / Botas sanitárias<br/>
+<input id="realizado12_gabriel_gabriel" type="checkbox" value="realizado12"/>Óculos de proteção (quando necessário, em áreas com risco químico ou de respingo)<br/>
+<p></p>
+<tbody>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox"/>Sim
+    <input type="checkbox"/>Não
+    <input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura funcionário:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinaturafsscwl" width="400"></canvas>
+<button id="limpar-assinaturafsscwl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura14" width="400"></canvas>
+<button id="limpar-assinatura14">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>ISO 9001</strong><div class="treino" data-id="treino29"><label><input name="treino29" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino30"><label><input name="treino30" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Garantir a padronização, rastreabilidade e melhoria contínua nos processos e produtos.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>EPIs garantem que o operador possa realizar suas tarefas de forma segura e precisa, reduzindo erros operacionais, evitam contaminações ou danos a produtos durante etapas críticas de produção ou inspeção e demonstram conformidade com práticas padronizadas, reforçando a confiabilidade do sistema de gestão da qualidade.</td>
+<p></p>
+<td><strong>EPIs da ISO 9001(quando aplicável)</strong></td><br/>
+<input id="realizado13_gabriel_gabriel" type="checkbox" value="realizado13"/>Luva (para manuseio de materiais)<br/>
+<input id="realizado14_gabriel_gabriel" type="checkbox" value="realizado14"/>Óculos de segurança (para processos laboratoriais ou industriais)<br/>
+<input id="realizado15_gabriel_gabriel" type="checkbox" value="realizado15"/>Protetores auditivos (em ambientes ruidosos)<br/>
+<input id="realizado16_gabriel_gabriel" type="checkbox" value="realizado16"/>Máscaras (para ambientes com poeira ou vapores)<br/>
+<input id="realizado17_gabriel_gabriel" type="checkbox" value="realizado17"/>Calçados de segurança<br/>
+<input id="realizado18_gabriel_gabriel" type="checkbox" value="realizado18"/>Óculos de proteção (quando necessário, em áreas com risco químico ou de respingo)<br/>
+<p></p>
+<tbody>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox"/>Sim
+    <input type="checkbox"/>Não
+    <p></p>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Funcionário:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinaturaiso9001wl" width="400"></canvas>
+<button id="limpar-assinaturaiso9001wl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura15" width="400"></canvas>
+<button id="limpar-assinatura15">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>ISO 45001</strong><div class="treino" data-id="treino31"><label><input name="treino31" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino32"><label><input name="treino32" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Reduzir riscos e melhorar o desempenho da saúde e segurança no ambiente de trabalho.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Atuam como barreiras diretas entre o trabalhador e os riscos identificados (físicos, químicos, mecânicos, etc.), refletem o comprometimento da empresa com a integridade física dos trabalhadores e a conformidade legal.</td>
+<p></p>
+<td><strong>EPIs da ISO 45001</strong></td><br/>
+<input id="realizado19_gabriel_gabriel" type="checkbox" value="realizado19"/>Capacete de segurança<br/>
+<input id="realizado20_gabriel_gabriel" type="checkbox" value="realizado20"/>Protetor auditivo (conchas ou plugs)<br/>
+<input id="realizado21_gabriel_gabriel" type="checkbox" value="realizado21"/>Óculos de proteção<br/>
+<input id="realizado22_gabriel_gabriel" type="checkbox" value="realizado22"/>Máscaras com filtro (poeira, vapores, etc.)<br/>
+<input id="realizado23_gabriel_gabriel" type="checkbox" value="realizado23"/>Luvas específicas (corte, calor, química)<br/>
+<input id="realizado24_gabriel_gabriel" type="checkbox" value="realizado24"/>Calçados de segurança<br/>
+<input id="realizado25_gabriel_gabriel" type="checkbox" value="realizado25"/>Cinto de segurança (para trabalho em altura)<br/>
+<input id="realizado26_gabriel_gabriel" type="checkbox" value="realizado26"/>Roupas resistentes a fogo, eletricidade, ou produtos químicos<br/>
+<p></p>
+<tbody>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox"/>Sim
+    <input type="checkbox"/>Não
+    <p></p>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Funcionário:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinaturaiso45001wl" width="400"></canvas>
+<button id="limpar-assinaturaiso45001wl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura16" width="400"></canvas>
+<button id="limpar-assinatura16">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>NR-12 - Segurança no Trabalho em Máquinas e Equipamentos</strong><div class="treino" data-id="treino33"><label><input name="treino33" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino34"><label><input name="treino34" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Prevenção de acidentes e doenças no trabalho envolvendo máquinas e equipamentos, por meio de medidas de proteção</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Proteger o operador contra riscos mecânicos, elétricos e ergonômicos ao trabalhar com máquinas e equipamentos industriais.</td>
+<p></p>
+<td><strong>EPIs da NR-12</strong></td><br/>
+<input id="realizado13_gabriel_gabriel" type="checkbox" value="realizado13"/>Capacete de segurança<br/>
+<input id="realizado14_gabriel_gabriel" type="checkbox" value="realizado14"/>Óculos de proteção<br/>
+<input id="realizado15_gabriel_gabriel" type="checkbox" value="realizado15"/>Protetor auricular<br/>
+<input id="realizado16_gabriel_gabriel" type="checkbox" value="realizado16"/>Luvas de segurança<br/>
+<input id="realizado17_gabriel_gabriel" type="checkbox" value="realizado17"/>Botas ou sapatos com biqueira de aço<br/>
+<input id="realizado18_gabriel_gabriel" type="checkbox" value="realizado18"/>Máscara ou respirador<br/>
+<p></p>
+<tbody>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox"/>Sim
+    <input type="checkbox"/>Não
+    <p></p>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Funcionário:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinaturanr12wl" width="400"></canvas>
+<button id="limpar-assinaturanr12wl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura17" width="400"></canvas>
+<button id="limpar-assinatura17">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>HACCP / APPCC</strong><div class="treino" data-id="treino35"><label><input name="treino35" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino36"><label><input name="treino36" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Identificar, avaliar e controlar perigos que possam comprometer a segurança dos alimentos, garantindo que o produto final seja seguro para o consumo.</td>
+<p></p>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Evitar contaminações físicas, químicas e biológicas nos alimentos e proteger o colaborador.</td>
+<p></p>
+<td><strong>EPIs da HACCP/APPCC</strong></td><br/>
+<input id="realizado19_gabriel_gabriel" type="checkbox" value="realizado19"/>Touca ou rede para cabelo<br/>
+<input id="realizado20_gabriel_gabriel" type="checkbox" value="realizado20"/>Máscara descartável ou lavável<br/>
+<input id="realizado21_gabriel_gabriel" type="checkbox" value="realizado21"/>Luvas descartáveis (nitrila ou latéx)<br/>
+<input id="realizado22_gabriel_gabriel" type="checkbox" value="realizado22"/>Avental higienizável<br/>
+<input id="realizado23_gabriel_gabriel" type="checkbox" value="realizado23"/>Botas ou sapatos impermeáveis<br/>
+<input id="realizado24_gabriel_gabriel" type="checkbox" value="realizado24"/>Protetor de barba (se aplicável)<br/>
+<input id="realizado25_gabriel_gabriel" type="checkbox" value="realizado25"/>Óculos de proteção (para ambientes em uso de produtos químicos)<br/>
+<p></p>
+<tbody>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td>
+<input type="checkbox"/>Sim
+    <input type="checkbox"/>Não
+    <p></p>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Funcionário:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinaturahaccpwl" width="400"></canvas>
+<button id="limpar-assinaturahaccpwl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<td><strong>Confirmação de entrega e instruções dos EPIs ao funcionario:</strong></td>
+<input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong>
+<p></p>
+<canvas class="assinatura-canvas" height="150" id="assinatura18" width="400"></canvas>
+<button id="limpar-assinatura18">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<!-------->
+<details>
+<summary><strong>Etapas do Processo Produtivo</strong><div class="treino" data-id="treino37"><label><input name="treino37" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino38"><label><input name="treino38" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado23_gabriel_gabriel" type="checkbox" value="realizado23"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Apresentar o fluxo de produção da fábrica, desde a chegad ade insumos até o produto final.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td>
+<li>Fluxo de produção</li>
+<li>Pontos de controle</li>
+<li>Responsabilidades por etapa</li>
+<li>Noções de produtividade e eficiência</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td><br/>
+<li>🟥 FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>🟥 ISO 45001</li>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup_gabriel_gabriel" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado122_gabriel_gabriel" type="checkbox" value="realizado122"/>Reconheceu todas as fases do processo produtivo<br/>
+<input id="realizado123_gabriel_gabriel" type="checkbox" value="realizado123"/>Entendeu seu papel na cadeia de produção<br/>
+<input id="realizado124_gabriel_gabriel" type="checkbox" value="realizado124"/>Identificou produtos e matérias-primas<br/>
+<input id="realizado125_gabriel_gabriel" type="checkbox" value="realizado125"/>Observou o fluxo do produto e informações<br/>
+<input id="realizado126_gabriel_gabriel" type="checkbox" value="realizado126"/>relacionou o processo à qualidade<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup_gabriel_gabriel" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinaturaprocessowl" width="400"></canvas>
+<button id="limpar-assinaturaprocessowl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura19" width="400"></canvas>
+<button id="limpar-assinatura19">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>5S - Organização e Eficiência</strong><div class="treino" data-id="treino39"><label><input name="treino39" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino40"><label><input name="treino40" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado27_gabriel_gabriel" type="checkbox" value="realizado27"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td><strong>Objetivo:</strong></td><br/>
+<td>Implementar os cinco sensos (utilização, ordenação, limpeza, padronização e disciplina) para manter um ambiente de trabalho eficiente, seguro e limpo.</td>
+<p></p>
+<td><strong>Conteúdo:</strong></td><br/>
+<li>Conceito dos 5 sensos: Seiri, Seiton, Seiso, Seiketsu e Shitsuke</li>
+<li>Aplicações práticas no setor produtivo</li>
+<li>Benefícios da cultura 5S</li>
+<li>Manutenção e auditoria do 5S</li>
+<p></p>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>🟥 FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>✅ ISO 45001</li>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup_gabriel_gabriel" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado142_gabriel_gabriel" type="checkbox" value="realizado142"/>Executou limpeza periódica e correta<br/>
+<input id="realizado143_gabriel_gabriel" type="checkbox" value="realizado143"/>Manteve ferramentas organizadas<br/>
+<input id="realizado144_gabriel_gabriel" type="checkbox" value="realizado144"/>Seguiu plano de limpeza da área<br/>
+<input id="realizado145_gabriel_gabriel" type="checkbox" value="realizado145"/>Reconheceu a importância da organização<br/>
+<input id="realizado146_gabriel_gabriel" type="checkbox" value="realizado146"/>Contribuiu para ambiente seguro<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup_gabriel_gabriel" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura5swl" width="400"></canvas>
+<button id="limpar-assinatura5swl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura20" width="400"></canvas>
+<button id="limpar-assinatura20">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Descarte de Resíduos e Produtos Não Conformes</strong><div class="treino" data-id="treino41"><label><input name="treino41" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino42"><label><input name="treino42" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado30_gabriel_gabriel" type="checkbox" value="realizado30"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup_gabriel_gabriel" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado157_gabriel_gabriel" type="checkbox" value="realizado157"/>Conheceu os tipos de resíduos<br/>
+<input id="realizado158_gabriel_gabriel" type="checkbox" value="realizado158"/>Separou corretamente os materiais<br/>
+<input id="realizado159_gabriel_gabriel" type="checkbox" value="realizado159"/>Utilizou os coletores apropriados<br/>
+<input id="realizado160_gabriel_gabriel" type="checkbox" value="realizado160"/>Reportou excesso ou vazamentos<br/>
+<input id="realizado161_gabriel_gabriel" type="checkbox" value="realizado161"/>Entendeu impactos do descarte inadequado<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup_gabriel_gabriel" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<tbody>
+<strong><em>Assinatura do Funcionário:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinaturadescartewl" width="400"></canvas>
+<button id="limpar-assinaturadescartewl">Limpar</button>
+</tbody>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura21" width="400"></canvas>
+<button id="limpar-assinatura21">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<details>
+<summary><strong>Avaliação Final de Aptidão</strong><div class="treino" data-id="treino43"><label><input name="treino43" type="radio" value="realizado"/> Realizado</label></div><div class="treino" data-id="treino44"><label><input name="treino44" type="radio" value="nao_realizado"/> Não realizado</label></div><span class="status-opcoes"></span></summary>
+<td>Funcionário:<input id="nomefuncionario_gabriel_gabriel" placeholder="Nome do colaborador" text=""/></td>
+<td>Matrícula:<input id="matricula_gabriel_gabriel" placeholder="Matrícula do funcionário" text=""/></td>
+<p></p>
+<td>Supervisor responsável:<input id="supervisor_gabriel_gabriel" placeholder="Nome do supervisor do treinamento" text=""/></td>
+<p></p>
+<td>Data da realização:<input id="datarealizacao_gabriel_gabriel" type="date"/></td>
+<td>Duração Estimada:<input id="duracao_gabriel_gabriel" size="1" text=""/></td>Horas<input id="duracao_gabriel_gabriel" size="1" type="duracao"/>Minutos
+    <p></p>
+<td>Status do Treinamento:</td>
+<p></p>
+<input id="realizado35_gabriel_gabriel" type="checkbox" value="realizado35"/>Realizado com sucesso<input id="andamento1_gabriel_gabriel" type="checkbox" value="andamento1"/>Em andamento<input id="naorealizado1_gabriel_gabriel" type="checkbox" value="naorealizado1"/>Não realizado (Motivo:)<input id="naorealizado_gabriel_gabriel" placeholder="Motivo do treinamento não ter sido realizado" size="34" text=""/>
+<p></p>
+<td>Observações do Supervisor:</td><br/>
+<textarea cols="60" id="observacoessup_gabriel_gabriel" maxlength="1000" name="observacoessup" rows="6" style="resize: vertical; width: 500px;"></textarea>
+<p></p>
+<td>Pontos observados:</td><br/>
+<input id="realizado182_gabriel_gabriel" type="checkbox" value="realizado182"/>Executou as tarefas com autonomia<br/>
+<input id="realizado183_gabriel_gabriel" type="checkbox" value="realizado183"/>Demonstrou conhecimento técnico adequado<br/>
+<input id="realizado184_gabriel_gabriel" type="checkbox" value="realizado184"/>Manteve conformidade e segurança<br/>
+<input id="realizado185_gabriel_gabriel" type="checkbox" value="realizado185"/>Respondeu bem a imprevistos<br/>
+<input id="realizado186_gabriel_gabriel" type="checkbox" value="realizado186"/>Está apto para atuar na função com confiança<br/>
+<p></p>
+<td>Recomendações adicionais</td><br/>
+<textarea cols="50" id="recomendacoesssup_gabriel_gabriel" maxlength="1000" name="recomendacoessup" rows="5" style="resize: vertical; width: 400px;"></textarea>
+<p></p>
+<br/>
+<tbody>
+<strong><em>Assinatura do Tutor/Supervisor:</em></strong><input id="dataassinatura_gabriel_gabriel" type="date"/><br/>
+<canvas class="assinatura-canvas" height="150" id="assinatura22" width="400"></canvas>
+<button id="limpar-assinatura22">Limpar</button>
+</tbody>
+<div class="form-buttons" style="margin-top: 20px;">
+<button class="botao-form salvar" onclick="salvarFormulario(this)">💾 Salvar</button>
+<button class="botao-form editar" onclick="editarFormulario(this)">✏️ Editar</button>
+<button class="botao-form baixar" onclick="baixarPDF(this.closest('details'))">⬇️ Baixar PDF</button>
+</div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!----->
+<!-- Adicionar no final do body, antes do script -->
+<div class="modal" id="modalTreino">
+<div class="modal-conteudo">
+<span class="modal-fechar" onclick="fecharModal()">×</span>
+<div id="modal-body"></div>
+</div>
+</div>
+<div class="subconteudo" id="documentos" style="display: none;">
+<h2>📁 Documentação dos Funcionários</h2>
+<label for="selecaoFuncionario"><strong>Selecionar Funcionário:</strong></label>
+<select id="selecaoFuncionario" onchange="trocarFuncionario()">
+<option value="func1">Yudd Gabriel</option>
+<option value="func2">Wellington Lamoglio</option>
+</select>
+<div class="conteudo-funcionario" id="conteudo-func1" style="margin-top: 20px; display: block;">
+
+<td><strong><h2>Yudd Gabriel</h2></strong></td>  
+<p><h3>🔐 Documentos Pessoais e RH</h3>
+<ul class="lista-documentos">
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Contrato de Trabalho</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Termo de Confidencialidade</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Ficha de Regstro do Empregado</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Declaração de Dependentes para IR</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Atestado médico/Odontológico</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Comprovante de Residência</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Cópia de RG, CPF, e Carteira de Trabalho</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+
+<h3>🎁 Documentos de Benefícios</h3>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 TIcket Alimentação/Refeição</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Plano de Saúde</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Vale Transporte</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<button class="btn-preto" id="btn-anexar-arquivo">📄 Anexar Arquivo</button>
+<button class="btn-preto" id="btn-anexar-foto">📷 Anexar Foto</button>
+<div class="atestado-actions">
+<label><input id="chk-selecionar-tudo" type="checkbox"/> Selecionar tudo</label>
+<button class="btn-perigo" id="btn-remover-selecionados">🗑️ Remover Selecionados</button>
+</form>
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</div>
+</details>
+
+
+<div class="tela" id="documentos" style="display:none"></div>
+<h3>🏢 Documentos Institucionais</h3>
+<ul>
+<li><a href="https://api.mziq.com/mzfilemanager/v2/d/fcf0301a-c792-45d6-a615-fc81722c9abe/11a83eab-a798-8411-d89d-0f33572b96c5?origin=2" target="_blank">Código de Conduta</a></li>
+<li><a href="https://mdiasbranco.com.br/wp-content/uploads/2023/06/Manual-do-Prestador-de-Servicos-da-M.-Dias-Branco_Atualizado.pdf" target="_blank">Manual do Colaborador</a></li>
+<li><a href="https://mdiasbranco.portaldeassinaturas.com.br/Site/politicaprivacidade" target="_blank">Política de Segurança da Informação</a></li>
+<li><a href="https://api.mziq.com/mzfilemanager/v2/d/fcf0301a-c792-45d6-a615-fc81722c9abe/8d9c8fd3-6ffe-d609-9f87-0120f8a76318?origin=2" target="_blank">Regulamento Interno da Produção</a></li>
+<li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/normas-regulamentadoras-nrs" target="_blank">Normas de Segurança e Uso de EPIs</a></li>
+<li><a href="https://ri.mdiasbranco.com.br/a-companhia/sustentabilidade/" target="_blank">Plano de Sustentabilidade</a></li>
+<li><a href="https://mdiasbranco.com.br/privacidade/" target="_blank">Política de LGPD (Proteção de Dados)</a></li>
+</ul>
+</div>
+</ul>
+</p>
+</div>
+
+
+<!----documentowellington-->
+
+<div class="conteudo-funcionario" id="conteudo-func2" style="margin-top: 20px; display: none;">
+<td><strong><h2>Wellington Lamoglio</h2></strong></td>
+<p><h3>🔐 Documentos Pessoais e RH</h3>
+<ul class="lista-documentos">
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Contrato de Trabalho</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Termo de Confidencialidade</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Ficha de Regstro do Empregado</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Declaração de Dependentes para IR</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Atestado médico/Odontológico</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Comprovante de Residência</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Cópia de RG, CPF, e Carteira de Trabalho</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+
+<h3>🎁 Documentos de Benefícios</h3>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 TIcket Alimentação/Refeição</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Plano de Saúde</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+<details class="bloco-documento">
+<summary><div style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span>📎 Vale Transporte</span></summary>
+<div class="area-documento">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<div class="linha-botoes-documento">
+    <label class="botao-arquivo">
+        📄 Anexar Arquivo
+        <input type="file" id="anexarArquivo">
+    </label>
+    <label class="botao-arquivo">
+        📷 Anexar Foto
+        <input type="file" id="anexarFoto">
+    </label>
+    <label class="checkbox">
+        <input type="checkbox" id="selecionarTudo"> Selecionar tudo
+    </label>
+    <button id="removerSelecionados">🗑 Remover Selecionados</button>
+</div>
+<div class="visualizacao-arquivo" id="upload-contrato-func2"></div>
+</details>
+
+
+<div class="tela" id="documentos" style="display:none"></div>
+<h3>🏢 Documentos Institucionais</h3>
+<ul>
+<li><a href="https://api.mziq.com/mzfilemanager/v2/d/fcf0301a-c792-45d6-a615-fc81722c9abe/11a83eab-a798-8411-d89d-0f33572b96c5?origin=2" target="_blank">Código de Conduta</a></li>
+<li><a href="https://mdiasbranco.com.br/wp-content/uploads/2023/06/Manual-do-Prestador-de-Servicos-da-M.-Dias-Branco_Atualizado.pdf" target="_blank">Manual do Colaborador</a></li>
+<li><a href="https://mdiasbranco.portaldeassinaturas.com.br/Site/politicaprivacidade" target="_blank">Política de Segurança da Informação</a></li>
+<li><a href="https://api.mziq.com/mzfilemanager/v2/d/fcf0301a-c792-45d6-a615-fc81722c9abe/8d9c8fd3-6ffe-d609-9f87-0120f8a76318?origin=2" target="_blank">Regulamento Interno da Produção</a></li>
+<li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/normas-regulamentadoras-nrs" target="_blank">Normas de Segurança e Uso de EPIs</a></li>
+<li><a href="https://ri.mdiasbranco.com.br/a-companhia/sustentabilidade/" target="_blank">Plano de Sustentabilidade</a></li>
+<li><a href="https://mdiasbranco.com.br/privacidade/" target="_blank">Política de LGPD (Proteção de Dados)</a></li>
+</ul>
+</div>
+</ul>
+</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ul></p></div>
+<!-- Modal de Cadastro de Funcionário -->
+<!-- Modal Adicionar Funcionário -->
+<div class="modal" id="modalAdicionarFuncionario" style="display:none;">
+  <div class="modal-conteudo">
+    <span class="modal-fechar" onclick="fecharModalAdicionarFuncionario()">×</span>
+    <h2>Adicionar Funcionário</h2>
+
+    <div class="form-group">
+      <label for="fotoFuncionario">Foto:</label>
+      <input type="file" id="fotoFuncionario" accept="image/*">
+    </div>
+
+    <div class="form-group">
+      <label for="nomeFuncionario">Nome:</label>
+      <input type="text" id="nomeFuncionario" required>
+    </div>
+
+    <div class="form-group">
+      <label for="idadeFuncionario">Idade:</label>
+      <input type="number" id="idadeFuncionario" required>
+    </div>
+
+    <div class="form-group">
+      <label for="cargoFuncionario">Cargo:</label>
+      <input type="text" id="cargoFuncionario" required>
+    </div>
+
+    <div class="form-group">
+      <label for="setorFuncionario">Setor:</label>
+      <input type="text" id="setorFuncionario" required>
+    </div>
+
+    <button onclick="adicionarFuncionario()">Adicionar</button>
+  </div>
+</div>
+
+
+<!-- Modal criar Formulário ON THE JOB -->
+<!-- Modal de criação de formulário -->
+<div id="modalCriarFormulario" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="fecharCriacaoFormulario()">&times;</span>
+    <h3>Novo Formulário On the Job</h3>
+
+    <label>Nome do treino:</label>
+    <input type="text" id="tituloFormulario"><br><br>
+
+    <label>Objetivo:</label>
+    <textarea id="objetivoFormulario"></textarea><br><br>
+
+    <label>Pontos observados:</label>
+    <div id="listaPontos"></div>
+    <input type="text" id="novoPonto" placeholder="Digite um ponto">
+    <button type="button" onclick="adicionarPonto()">+</button><br><br>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+    <button class="btn-cinza" onclick="salvarFormularioModal()">Salvar Formulário</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Modal WhatsApp -->
+<div class="modal" id="modalWhatsapp">
+<div class="modal-conteudo">
+<span class="modal-fechar" onclick="fecharModalWhatsapp()">×</span>
+<h3>Enviar alerta de atraso</h3>
+<input id="numeroWhatsapp" placeholder="Digite o número com DDD (ex: 5599999999999)" type="text"/>
+<button onclick="enviarWhatsApp()">Enviar WhatsApp</button>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.emailjs.com/sdk/3.11.0/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("LDWaFPK5qVOMNx58q"); // substitua pelo seu Public Key do EmailJS
+  })();
+
+  
+
+// Funções globais para garantir que estejam disponíveis em todo o documento
+
+// Função para abrir WhatsApp
+window.abrirWhatsappBot = function() {
+  const telefone = '5521966074357'; // Coloque o número real aqui
+  const mensagem = '⚠️ Olá! Você tem treinamentos pendentes. Atualize sua rotina, caso já tenha feito os treinamentos ignore a mensagem.';
+  const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+  window.open(url, '_blank');
+};
+
+// Função para alternar o dropdown do perfil
+window.togglePerfilDropdown = function() {
+  const dropdown = document.getElementById('perfilDropdown');
+  dropdown.classList.toggle('show');
+};
+
+// Função para fazer logout com notificação bonita
+window.sair = function() {
+  Swal.fire({
+    title: 'Logout realizado!',
+    text: 'Você foi desconectado com sucesso.',
+    icon: 'success',
+    timer: 1500,
+    showConfirmButton: false,
+    timerProgressBar: true
+  }).then(() => {
+    window.location.href = 'index.html';
+  });
+};
+</script>
+<script>
+function fecharModalWhatsapp() {
+  document.getElementById('modalWhatsapp').style.display = 'none';
+}
+
+function enviarWhatsApp() {
+  const numero = document.getElementById("numeroWhatsapp").value.trim();
+
+  if (!numero.match(/^\d{12,13}$/)) {
+    alert("Número inválido. Use DDD + número, ex: 5599999999999");
+    return;
+  }
+
+  fetch("https://api.z-api.io/instances/3E42D3A0097E11D7F412BE7C53096139/token/A44D1BC460145A193B1DDAAE/send-messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      phone: numero,
+      message: "⚠️ Olá! Seu treinamento está atrasado. Regularize o quanto antes!"
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert("Mensagem enviada com sucesso!");
+    fecharModalWhatsapp();
+    console.log(data);
+  })
+  .catch(err => {
+    alert("Erro ao enviar mensagem");
+    console.error(err);
+  });
+}
+</script>
+<!-- Código do Firebase removido -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "h8RPLs_WU5wBdQWFy",
+      });
+   })();
+</script>
+<!-- Carregando o script principal apenas uma vez no final do documento -->
+
+<!-- Script para garantir que os botões do cabeçalho funcionem corretamente -->
+<script>
+// Função para configurar os botões do cabeçalho
+function configurarBotoes() {
+  // Usando os IDs específicos para os botões
+  const botaoPerfil = document.getElementById('botao-perfil');
+  const botaoNotificacao = document.getElementById('botao-notificacao');
+  const botaoSair = document.getElementById('botao-sair');
+  
+  // Configurar botão de perfil
+  if (botaoPerfil) {
+    botaoPerfil.replaceWith(botaoPerfil.cloneNode(true));
+    const novoBotaoPerfil = document.getElementById('botao-perfil');
+    
+    novoBotaoPerfil.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Usar a função global se disponível, ou fazer toggle diretamente
+      if (typeof window.togglePerfilDropdown === 'function') {
+        window.togglePerfilDropdown();
+      } else {
+        // Mostrar/esconder o dropdown do perfil
+        const dropdown = document.getElementById('perfilDropdown');
+        if (dropdown) dropdown.classList.toggle('show');
+      }
+    });
+  }
+  
+  // Configurar botão de notificação (WhatsApp)
+  if (botaoNotificacao) {
+    botaoNotificacao.replaceWith(botaoNotificacao.cloneNode(true));
+    const novoBotaoNotificacao = document.getElementById('botao-notificacao');
+    
+    novoBotaoNotificacao.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Usar a função global se disponível, ou abrir WhatsApp diretamente
+      if (typeof window.abrirWhatsappBot === 'function') {
+        window.abrirWhatsappBot();
+      } else {
+        // Abrir WhatsApp
+        const telefone = '5521966074357';
+        const mensagem = '⚠️ Olá! Você tem treinamentos pendentes. Atualize sua rotina, caso já tenha feito os treinamentos ignore a mensagem.';
+        const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+        window.open(url, '_blank');
+      }
+    });
+  }
+  
+  // Configurar botão de sair - remover listeners antigos para evitar duplo clique
+  if (botaoSair) {
+    // Clonar o botão para remover todos os event listeners antigos
+    const novoBotaoSair = botaoSair.cloneNode(true);
+    botaoSair.parentNode.replaceChild(novoBotaoSair, botaoSair);
+    
+    // Adicionar novo event listener
+    novoBotaoSair.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Chamar a função de logout
+      if (typeof window.sair === 'function') {
+        window.sair();
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  }
+  
+  // Fechar dropdown quando clicar fora dele
+  document.addEventListener('click', function(event) {
+    const dropdown = document.getElementById('perfilDropdown');
+    const botaoPerfil = document.getElementById('botao-perfil');
+    
+    // Se o clique não foi no botão de perfil nem dentro do dropdown, feche-o
+    if (dropdown && dropdown.classList.contains('show') && 
+        event.target !== botaoPerfil && 
+        !botaoPerfil.contains(event.target) && 
+        !dropdown.contains(event.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+}
+
+// Executar quando o DOM estiver carregado
+document.addEventListener('DOMContentLoaded', configurarBotoes);
+
+// Executar novamente após um curto atraso para garantir que tudo esteja carregado
+setTimeout(configurarBotoes, 500);
+
+
+
+
+
+</script>
+</div><script>
+// Permitir desmarcar radio clicando novamente
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+  radio.addEventListener('mousedown', function(e) {
+    if (this.checked) {
+      this.dataset.waschecked = "true";
+    } else {
+      this.dataset.waschecked = "false";
+    }
+  });
+  radio.addEventListener('click', function(e) {
+    if (this.dataset.waschecked === "true") {
+      this.checked = false;
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Script de assinatura inline para garantir funcionamento -->
+<script>
+// Função para inicializar uma assinatura diretamente
+function iniciarAssinaturaInline(canvasId, limparId) {
+    console.log(`Inicializando assinatura inline para ${canvasId}`);
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) {
+        console.error(`Canvas ${canvasId} não encontrado`);
+        return;
+    }
+    
+    // Definir estilos explícitos para garantir visibilidade
+    canvas.style.border = '1px solid #000';
+    canvas.style.backgroundColor = '#fff';
+    canvas.style.position = 'relative';
+    canvas.style.zIndex = '100';
+    canvas.style.touchAction = 'none';
+    canvas.style.pointerEvents = 'auto';
+    
+    const ctx = canvas.getContext('2d');
+    let desenhando = false;
+    let lastX, lastY;
+    
+    // Função para obter a posição do cursor/toque
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+            x: (e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0)) - rect.left,
+            y: (e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : 0)) - rect.top
+        };
+    }
+    
+    // Função para iniciar o desenho
+    function start(e) {
+        console.log(`Iniciando desenho em ${canvasId}`);
+        e.preventDefault();
+        desenhando = true;
+        const pos = getPos(e);
+        lastX = pos.x;
+        lastY = pos.y;
+        
+        // Iniciar o caminho imediatamente com um ponto
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, 1, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+    }
+    
+    // Função para desenhar
+    function move(e) {
+        if (!desenhando) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#000';
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        lastX = pos.x;
+        lastY = pos.y;
+    }
+    
+    // Função para parar o desenho
+    function end() {
+        console.log(`Finalizando desenho em ${canvasId}`);
+        desenhando = false;
+    }
+    
+    // Remover event listeners antigos (se existirem)
+    const novoCanvas = canvas.cloneNode(true);
+    canvas.parentNode.replaceChild(novoCanvas, canvas);
+    
+    // Atualizar a referência para o novo canvas
+    const canvas2 = document.getElementById(canvasId);
+    
+    // Eventos de mouse
+    canvas2.addEventListener('mousedown', start);
+    canvas2.addEventListener('mousemove', move);
+    canvas2.addEventListener('mouseup', end);
+    canvas2.addEventListener('mouseleave', end);
+    
+    // Eventos de toque para dispositivos móveis
+    canvas2.addEventListener('touchstart', start, { passive: false });
+    canvas2.addEventListener('touchmove', move, { passive: false });
+    canvas2.addEventListener('touchend', end, { passive: false });
+    canvas2.addEventListener('touchcancel', end, { passive: false });
+    
+    // Botão para limpar a assinatura
+    const botaoLimpar = document.getElementById(limparId);
+    if (botaoLimpar) {
+        console.log(`Botão de limpar ${limparId} encontrado`);
+        
+        // Remover event listeners antigos do botão (se existirem)
+        const novoBtn = botaoLimpar.cloneNode(true);
+        botaoLimpar.parentNode.replaceChild(novoBtn, botaoLimpar);
+        
+        // Adicionar novo event listener ao botão clonado
+        const limparBtn2 = document.getElementById(limparId);
+        limparBtn2.addEventListener('click', function() {
+            console.log(`Limpando canvas ${canvasId}`);
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            ctx.clearRect(0, 0, canvas2.width, canvas2.height);
+        });
+    } else {
+        console.error(`Botão de limpar ${limparId} não encontrado`);
+    }
+}
+
+// Inicializar assinaturas específicas quando a página carregar completamente
+window.onload = function() {
+    console.log('Página totalmente carregada, inicializando assinaturas inline');
+    setTimeout(function() {
+        iniciarAssinaturaInline('assinaturaintegracao', 'limpar-assinaturaintegracao');
+        iniciarAssinaturaInline('assinatura1', 'limpar-assinatura1');
+    }, 500);
+};
+</script>
+
+
+
+
+
+
+
+
+
+
+<script>
+// Script de inicialização direta das assinaturas
+window.onload = function() {
+  console.log('Inicializando assinaturas diretamente via script inline');
+  
+  // Inicializar assinaturas principais
+  setTimeout(function() {
+    const canvasIds = [
+      'assinaturaintegracao', 'assinatura1', 'assinaturabpf', 'assinatura2',
+      'assinaturaseguranca', 'assinatura3', 'assinaturaepis', 'assinatura4'
+    ];
+    
+    canvasIds.forEach(function(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const limparId = 'limpar-' + canvasId;
+      
+      if (canvas) {
+        console.log('Inicializando canvas:', canvasId);
+        
+        // Configurar canvas - definir atributos width e height
+        canvas.width = 400;
+        canvas.height = 150;
+        
+        // Configurar estilos do canvas
+        canvas.style.border = '2px solid #000';
+        canvas.style.backgroundColor = '#fff';
+        canvas.style.position = 'relative';
+        canvas.style.zIndex = '100';
+        canvas.style.touchAction = 'none';
+        canvas.style.pointerEvents = 'auto';
+        canvas.style.display = 'block'; // Garantir que seja exibido como bloco
+        canvas.style.margin = '10px 0'; // Adicionar margem para melhor visualização
+        
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; // Definir cor de preenchimento
+        ctx.fillRect(0, 0, canvas.width, canvas.height); // Preencher o canvas com branco
+        ctx.fillStyle = '#000'; // Voltar para preto para desenho
+        
+        // Remover event listeners antigos (se existirem)
+        const novoCanvas = canvas.cloneNode(true);
+        canvas.parentNode.replaceChild(novoCanvas, canvas);
+        
+        // Obter referência ao novo canvas
+        const canvas2 = document.getElementById(canvasId);
+        const ctx2 = canvas2.getContext('2d');
+        
+        let desenhando = false;
+        let lastX, lastY;
+        
+        // Função para obter posição
+        function getPos(e) {
+          const rect = canvas2.getBoundingClientRect();
+          return {
+            x: (e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0)) - rect.left,
+            y: (e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : 0)) - rect.top
+          };
+        }
+        
+        // Funções de desenho
+        function start(e) {
+          console.log('Iniciando desenho em ' + canvasId);
+          e.preventDefault();
+          desenhando = true;
+          const pos = getPos(e);
+          lastX = pos.x;
+          lastY = pos.y;
+          
+          // Iniciar com um ponto
+          ctx2.beginPath();
+          ctx2.arc(lastX, lastY, 1, 0, 2 * Math.PI);
+          ctx2.fill();
+          ctx2.beginPath();
+          ctx2.moveTo(lastX, lastY);
+        }
+        
+        function move(e) {
+          if (!desenhando) return;
+          e.preventDefault();
+          const pos = getPos(e);
+          ctx2.lineWidth = 2;
+          ctx2.lineCap = 'round';
+          ctx2.strokeStyle = '#000';
+          ctx2.lineTo(pos.x, pos.y);
+          ctx2.stroke();
+          lastX = pos.x;
+          lastY = pos.y;
+        }
+        
+        function end() {
+          console.log('Finalizando desenho em ' + canvasId);
+          desenhando = false;
+        }
+        
+        // Adicionar eventos
+        canvas2.addEventListener('mousedown', start);
+        canvas2.addEventListener('mousemove', move);
+        canvas2.addEventListener('mouseup', end);
+        canvas2.addEventListener('mouseleave', end);
+        
+        canvas2.addEventListener('touchstart', start, { passive: false });
+        canvas2.addEventListener('touchmove', move, { passive: false });
+        canvas2.addEventListener('touchend', end, { passive: false });
+        canvas2.addEventListener('touchcancel', end, { passive: false });
+        
+        // Botão limpar
+        const limparBtn = document.getElementById(limparId);
+        if (limparBtn) {
+          // Remover event listeners antigos do botão (se existirem)
+          const novoBtn = limparBtn.cloneNode(true);
+          limparBtn.parentNode.replaceChild(novoBtn, limparBtn);
+          
+          // Adicionar novo event listener ao botão clonado
+          const limparBtn2 = document.getElementById(limparId);
+          limparBtn2.addEventListener('click', function() {
+            console.log('Limpando canvas ' + canvasId);
+            ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+            ctx2.fillStyle = '#fff';
+            ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
+            ctx2.fillStyle = '#000';
+          });
+        }
+      }
+    });
+  }, 500);
+};
+</script>
+
+<!-- carrega seu JS -->
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="scriptfun.js"></script>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+  // Inicializar Supabase (troque pelas suas chaves)
+const supabaseUrl ="https://pzhupmatnwilrbzfqkcx.supabase.co";
+const supabaseAnonKey ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6aHVwbWF0bndpbHJiemZxa2N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ5MTAzNDUsImV4cCI6MjA3MDQ4NjM0NX0.A_6P33Zc5OH30E3qRybHqH7Ixt-qCv1BHymSuoqz0n8";
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseAnonKey);
+
+</script>
+<script>
+  // Configuração do Supabase
+  const SUPABASE_URL = "https://pzhupmatnwilrbzfqkcx.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6aHVwbWF0bndpbHJiemZxa2N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ5MTAzNDUsImV4cCI6MjA3MDQ4NjM0NX0.A_6P33Zc5OH30E3qRybHqH7Ixt-qCv1BHymSuoqz0n8";
+
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // usa o mesmo cliente já criado no arquivo (const supabase = window.supabase.createClient(...))
+  const { data, error } = await supabase
+    .from('assinaturas')
+    .select('*')
+    .maybeSingle();
+
+  if (error || !data) { console.error(error || 'Sem dados'); return; }
+
+  // DATAS: preenche #dataassinatura1..8 (se existir) e/ou #display-dataassinatura1..8
+  for (let i = 1; i <= 8; i++) {
+    const v = data[`data_assinatura${i}`] || data[`dataassinatura${i}`] || '';
+    const inp = document.getElementById(`dataassinatura${i}`);
+    const span = document.getElementById(`display-dataassinatura${i}`);
+    if (inp) inp.value = v;
+    if (span) span.textContent = v ? new Date(v).toLocaleDateString('pt-BR') : '';
+  }
+
+  // CONFIRMOS / NÃO CONFIRMOS
+  for (let i = 1; i <= 3; i++) {
+    setCheck(`confirmo${i}`, data[`confirmo${i}`]);
+    setCheck(`naoconfirmo${i}`, data[`nao_confirmo${i}`]);
+  }
+
+  // REALIZADOS 7..26
+  for (let i = 7; i <= 26; i++) {
+    setCheck(`realizado${i}`, data[`realizado${i}`]);
+  }
+
+  function setCheck(id, val){
+    const el = document.getElementById(id);
+    if (el && el.type === 'checkbox') el.checked = !!val;
+    const show = document.getElementById('display-'+id);
+    if (show) show.textContent = val ? 'Sim' : 'Não';
+  }
+});
+</script>
+
+
+</body>
+</html>

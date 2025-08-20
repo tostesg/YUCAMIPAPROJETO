@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YUCAMIPA - Funcionário</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="stylepagfun.css" rel="stylesheet"/>
+<link href="stylefun.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+<aside>
+<div>
+<img alt="YUCAMIPA Logo" class="sidebar-logo" src="imagens/logoyucamipa.png"/>
+<h2 style="font-size: 1.1rem; margin-bottom: 1rem; color:#ffffff">Dashboard Funcionário</h2>
+<nav class="sidebar-nav">
+<button onclick="showSection('exames')">🧪 Exames</button>
+<button onclick="showSection('treinamento')">📚 Treinamento</button>
+<button onclick="showSection('folha')">📄 Folha de Pagamento</button>
+<button onclick="showSection('atestado')">📑 Entrega de Atestado</button>
+</nav>
+</div>
+<div class="bottom-buttons">
+<button onclick="abrirModalSuporte()">🎧 Suporte</button>
+</div>
+</aside>
+
+<!-- Modal de Suporte -->
+<div class="modal" id="modalSuporte">
+<div class="modal-conteudo">
+<span class="modal-fechar" onclick="fecharModalSuporte()">×</span>
+<h2>Formulário de Suporte</h2>
+<div class="form-suporte">
+<div class="form-group">
+<label for="funcionario">Funcionário:</label>
+<input id="funcionario" name="funcionario" type="text"/>
+</div>
+<div class="form-group">
+<label for="matricula">Matrícula:</label>
+<input id="matricula" name="matricula" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Seu e-mail:</label>
+<input id="email" name="email" type="email"/>
+</div>
+<div class="form-group">
+<label for="reclamacao">Reclamação:</label>
+<textarea id="reclamacao" name="reclamacao" rows="4"></textarea>
+</div>
+<button class="btn-submeter" onclick="submeterSuporte()">Submeter</button>
+</div>
+</div>
+</div>
+
+<div class="content">
+<header>
+<div class="user-info">
+<img alt="Foto do Funcionário" src="imagens/fotoyudd.png"/>
+<div>
+<strong>Yudd Gabriel</strong>
+<span>Supervisor de Qualidade Fabril</span>
+<span>24 Anos</span>
+<span>2 Meses na Empresa</span>
+</div>
+</div>
+<button class="logout-btn" onclick="sairComNotificacao()">Sair</button>
+</header>
+<main>
+<section class="section active" id="exames">
+<button class="btn-exame" onclick="toggleDetalhes(this)">Exame Clínico Ocupacional</button>
+<div class="detalhes-exame">
+<p><img src="imagens/exameocupacionalfeito.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Acuidade Visual</button>
+<div class="detalhes-exame">
+<p><img src="imagens/acuidadevisual.png" width=500px justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Audiometria Ocupacional</button>
+<div class="detalhes-exame">
+<p><img src="imagens/audiometria.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Hemograma Completo</button>
+<div class="detalhes-exame">
+<p><img src="imagens/hemograma.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Glicemia em Jejum</button>
+<div class="detalhes-exame">
+<p><img src="imagens/glicemiaemjejum.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Urinálise (EAS)</button>
+<div class="detalhes-exame">
+<p><img src="imagens/urinalise.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Parasitológico de Fezes (EPF)</button>
+<div class="detalhes-exame">
+<p><img src="imagens/parasitologicodefezes.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Espirometria</button>
+<div class="detalhes-exame">
+<p><img src="imagens/espirometria.png" width=500px; justify=center;></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Eletrocardiograma (ECG)</button>
+<div class="detalhes-exame">
+<p><img src="imagens/laudoeletro.png" width="500px" justify="center"></p>
+</div>
+<button class="btn-exame" onclick="toggleDetalhes(this)">Raio-X de Tórax (PA)</button>
+<div class="detalhes-exame">
+<p><img src="imagens/raioxtorax.png" width="500px" justify="center"></p>
+</div>
+</section>
+
+
+
+<section class="section" id="treinamento">
+<div class="botoes-subtreinamento">
+<button class="btn-subtreinamento" onclick="mostrarSubAbaPerfil('onthejob-yudd', this)">ON THE JOB</button>
+</div>
+<div class="subconteudo-treino" id="onthejob-yudd" style="display: block;">
+<button class="btn-treinos" onclick="toggleDetalhes(this)">Integração ao Setor e à Cultura da Empresa</button>
+<div class="detalhes-treinos">
+  <h3><Strong>Objetivo:</strong></h3>
+    <li>Compreender a missão, visão e valores da empresa</li><br/>
+    <li>Reconhecer a estrutura e o funcionamento do setor</li><br/>
+    <li>Integrar-se à equipe</li><br/>
+    <li>Conhecer os canais de comunicação internos</li><br/>
+    <li>Entender o papel do setor de Qualidade na empresa</li><br/>
+    <input type="date" id="dataassinatura1"><br>
+    <canvas class="assinatura-canvas" height="150" id="assinatura-integracao" width="400"></canvas>
+    <button id="limpar-assinaturaintegracao" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-integracao', 'assinatura-integracao')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">Boas práticas de Fabricação(BPF)</button>
+<div class="detalhes-treinos">
+  <td><strong>Objetivo:</strong></td>
+<td>Capacitar o colaborador nas práticas essenciais de higiene pessoal, ambiental e operacional para garantir a segurança e qualidade dos alimentos produzidos.</td>
+<p></p><br>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>✅ FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>🟥 ISO 45001</li>
+<p></p>
+<br>
+<input type="date" id="dataassinatura2"><br>
+<canvas class="assinatura-canvas" height="150" id="assinatura-bpf" width="400"></canvas>
+    <button id="limpar-assinaturabpf" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-bpf', 'assinatura-bpf')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">Segurança no Ambiente de Produção</button>
+<div class="detalhes-treinos">
+  <td><strong>Objetivo:</strong></td><br/>
+  <td>Promover o conhecimento dos riscos presentes no ambiente produtivo e a adoção de medidas preventivas para garantir a segurança e saúde dos colaboradores.</td>
+  <p></p>
+  <br>
+  <td><strong>Normas aplicáveis:</strong></td>
+<li>🟥 FSSC 22000</li>
+<li>🟥 ISO 9001</li>
+<li>✅ ISO 45001</li>
+<p></p>
+<br>
+<input type="date" id="dataassinatura3"><br>
+    <canvas class="assinatura-canvas" height="150" id="assinatura-seguranca" width="400"></canvas>
+    <button id="limpar-assinaturaseguranca" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-seguranca', 'assinatura-seguranca')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">Uso de EPIs</button>
+<div class="detalhes-treinos">
+  <td><strong>Objetivo:</strong></td><br/>
+  <td>Orientar sobre a correta utilização, conservação e obrigatoriedade dos Equipamentos de Proteção Individual para a prevenção de acidentes.</td>
+  <p></p>
+  <br>
+  <td><strong>Normas aplicáveis:</strong></td>
+  <li>✅ FSSC 22000</li>
+  <li>✅ ISO 9001</li>
+  <li>✅ ISO 45001</li>
+  <p></p>
+  <br>
+    <input type="date" id="dataassinatura4"><br>
+    <canvas class="assinatura-canvas" height="150" id="assinatura-epis" width="400"></canvas>
+    <button id="limpar-assinaturaepis" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-epis', 'assinatura-epis')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">FSSC 22000</button>
+<div class="detalhes-treinos">
+
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Garantir a segurança dos alimentos em toda cadeia produtiva.</td>
+<p></p>
+<br>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Evitar contaminação física, química ou biológica dos alimentos por contato com o colaborador, roupas ou objetos pessoais.</td>
+<p></p>
+<br>
+<td><strong>EPIs comuns na FSSC 22000:</strong></td><br>
+<p></p>
+<input id="realizado7" type="checkbox" value="realizado7"/>Touca ou rede para cabelo e barba<br/>
+<input id="realizado8" type="checkbox" value="realizado8"/>Máscara facial (descartável ou reutilizável)<br/>
+<input id="realizado9" type="checkbox" value="realizado9"/>Avental (impermeável ou descartável)<br/>
+<input id="realizado10" type="checkbox" value="realizado10"/>Luvas descartáveis<br/>
+<input id="realizado11" type="checkbox" value="realizado11"/>Protetores de calçado / Botas sanitárias<br/>
+<input id="realizado12" type="checkbox" value="realizado12"/>Óculos de proteção (quando necessário, em áreas com risco químico ou de respingo)<br/>
+<p></p>
+<br>
+<tbody class="treino" data-id="fssc"><div class="status-area"></div>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td><br>
+<input type="checkbox" id="confirmo1"/>Sim
+    <input type="checkbox" id="naoconfirmo1"/>Não
+    <p></p>
+    <input type="date" id="dataassinatura5"><br>
+    <canvas class="assinatura-canvas" height="150" id="assinatura-fssc" width="400"></canvas>
+    <button id="limpar-assinaturafssc" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-fssc', 'assinatura-fssc')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">ISO 9001</button>
+<div class="detalhes-treinos">
+
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Garantir a padronização, rastreabilidade e melhoria contínua nos processos e produtos.</td>
+<p></p>
+<br>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>EPIs garantem que o operador possa realizar suas tarefas de forma segura e precisa, reduzindo erros operacionais, evitam contaminações ou danos a produtos durante etapas críticas de produção ou inspeção e demonstram conformidade com práticas padronizadas, reforçando a confiabilidade do sistema de gestão da qualidade.</td>
+<p></p>
+<br>
+<td><strong>EPIs comuns na ISO 9001(quando aplicável)</strong></td><br/>
+<input id="realizado13" type="checkbox" value="realizado13"/>Luva (para manuseio de materiais)<br/>
+<input id="realizado14" type="checkbox" value="realizado14"/>Óculos de segurança (para processos laboratoriais ou industriais)<br/>
+<input id="realizado15" type="checkbox" value="realizado15"/>Protetores auditivos (em ambientes ruidosos)<br/>
+<input id="realizado16" type="checkbox" value="realizado16"/>Máscaras (para ambientes com poeira ou vapores)<br/>
+<input id="realizado17" type="checkbox" value="realizado17"/>Calçados de segurança<br/>
+<input id="realizado18" type="checkbox" value="realizado18"/>Óculos de proteção (quando necessário, em áreas com risco químico ou de respingo)<br/>
+<p></p>
+<br>
+<tbody class="treino" data-id="iso9001"><div class="status-area"><label></div>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td><br>
+<input type="checkbox" id="confirmo2"/>Sim
+    <input type="checkbox" id="naoconfirmo2"/>Não
+    <p></p>
+  <br>
+  <input type="date" id="dataassinatura6"><br>
+    <canvas class="assinatura-canvas" height="150" id="assinatura-iso9001" width="400"></canvas>
+    <button id="limpar-assinaturaiso9001" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-iso9001', 'assinatura-iso9001')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">ISO 45001</button>
+<div class="detalhes-treinos">
+
+<td><strong>Objetivo da norma:</strong></td><br/>
+<td>Reduzir riscos e melhorar o desempenho da saúde e segurança no ambiente de trabalho.</td>
+<p></p>
+<br>
+<td><strong>Importância dos EPIs:</strong></td><br/>
+<td>Atuam como barreiras diretas entre o trabalhador e os riscos identificados (físicos, químicos, mecânicos, etc.), refletem o comprometimento da empresa com a integridade física dos trabalhadores e a conformidade legal.</td>
+<p></p>
+<br>
+<td><strong>EPIs comuns na ISO 45001</strong></td><br/>
+<input id="realizado19" type="checkbox" value="realizado19"/>Capacete de segurança<br/>
+<input id="realizado20" type="checkbox" value="realizado20"/>Protetor auditivo (conchas ou plugs)<br/>
+<input id="realizado21" type="checkbox" value="realizado21"/>Óculos de proteção<br/>
+<input id="realizado22" type="checkbox" value="realizado22"/>Máscaras com filtro (poeira, vapores, etc.)<br/>
+<input id="realizado23" type="checkbox" value="realizado23"/>Luvas específicas (corte, calor, química)<br/>
+<input id="realizado24" type="checkbox" value="realizado24"/>Calçados de segurança<br/>
+<input id="realizado25" type="checkbox" value="realizado25"/>Cinto de segurança (para trabalho em altura)<br/>
+<input id="realizado26" type="checkbox" value="realizado26"/>Roupas resistentes a fogo, eletricidade, ou produtos químicos<br/>
+<p></p>
+<br>
+<input type="date" id="dataassinatura7"><br>
+<tbody class="treino" data-id="iso45001"><div class="status-area"><label></div>
+<td><strong>Funcionário confirma a entrega e as instruções dos EPIs:</strong></td><br>
+<input type="checkbox" id="confirmo3"/>Sim
+    <input type="checkbox" id="naoconfirmo3"/>Não
+    <p></p>
+
+
+
+    <canvas class="assinatura-canvas" height="150" id="assinatura-iso45001" width="400"></canvas>
+    <button id="limpar-assinaturaiso45001" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-iso45001', 'assinatura-iso45001')">
+  Salvar Assinatura
+</button>
+
+</div>
+<button class="btn-treinos" onclick="toggleDetalhes(this)">Conceito de Rastreabilidade</button>
+<div class="detalhes-treinos">
+
+<td><strong>Objetivo:</strong></td><br/>
+<td>Ensinar a rastrear todas as etapas da cadeia produtiva, assegurando controle e segurança no produto final.</td>
+<p></p>
+<br>
+<td><strong>Conteúdo:</strong></td><br/>
+<li>Princípios da rastreabilidade</li>
+<li>Sistemas e registror utilizados</li>
+<li>Identificação de lote e loteamento</li>
+<li>Procedimentos para recall</li>
+<li>Relatórios e auditorias de rastreabilidade</li>
+<p></p>
+<br>
+<td><strong>Normas aplicáveis:</strong></td>
+<li>✅ FSSC 22000</li>
+<li>✅ ISO 9001</li>
+<li>🟥 ISO 45001</li>
+<p></p>
+<br>
+<input type="date" id="dataassinatura8"><br>
+    <canvas class="assinatura-canvas" height="150" id="assinatura-rastreabilidade" width="400"></canvas>
+    <button id="limpar-assinaturarastreabilidade" class="btn-preto">Limpar</button>
+    <button onclick="salvarAssinatura('assinatura-rastreabilidade', 'assinatura-rastreabilidade')">
+  Salvar Assinatura
+</button>
+
+</div>
+</section>
+
+
+
+
+
+<section class="section" id="folha">
+<h2>Folhas de Pagamento</h2>
+<div class="folha-card" data-id="ago2025">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<strong>Agosto 2025</strong>
+<button class="btn-download" data-id="ago2025">⬇️ Baixar PDF</button>
+</div>
+<div class="folha-detalhes" id="details-ago2025">
+<p><strong>MÊS EM ANDAMENTO</strong></p>
+</div>
+</div>
+<div class="folha-card" data-id="jul2025">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<strong>Julho 2025</strong>
+<button class="btn-download" data-id="jul2025">⬇️ Baixar PDF</button>
+</div>
+<div class="folha-detalhes" id="details-jul2025">
+<img src="imagens/contrachequejulho.png" width="500px"; justify="center";>
+</div>
+</div>
+</section>
+<section class="section" id="atestado">
+<h2>Entrega de Atestado</h2>
+<div class="atestado-controls">
+<input accept=".pdf,.doc,.docx,.txt" id="upload-arquivo" style="display:none;" type="file"/>
+<input accept="image/*" id="upload-foto" style="display:none;" type="file"/>
+<button class="btn-preto" id="btn-anexar-arquivo">📄 Anexar Arquivo</button>
+<button class="btn-preto" id="btn-anexar-foto">📷 Anexar Foto</button>
+<div class="atestado-actions">
+<label><input id="chk-selecionar-tudo" type="checkbox"/> Selecionar tudo</label>
+<button class="btn-perigo" id="btn-remover-selecionados">🗑️ Remover Selecionados</button>
+</div>
+</div>
+<h3 class="subtitulo">Arquivos Enviados</h3>
+<div class="file-list" id="lista-arquivos">
+<!-- cards gerados dinamicamente -->
+</div>
+</section>
+<section class="section" id="onjob">
+<h2>On The Job</h2>
+</section>
+</main>
+</div>
+<script>
+  // Definir funções globais diretamente
+  window.showSection = function(id) {
+    console.log('Função showSection chamada com:', id);
+    const section = document.getElementById(id);
+    if (!section) {
+      console.error('Seção não encontrada:', id);
+      return;
+    }
+    
+    // Atualizar classes das seções
+    document.querySelectorAll('.section').forEach(sec => {
+      sec.classList.remove('active');
+      sec.style.display = 'none';
+    });
+    
+    section.classList.add('active');
+    section.style.display = 'block';
+    
+    // Salvar a seção atual no localStorage
+    localStorage.setItem('lastSection', id);
+    
+    // Atualizar botões da sidebar
+    document.querySelectorAll('.sidebar-nav button').forEach(btn => {
+      btn.classList.remove('active');
+      let sectionId;
+      const onclickAttr = btn.getAttribute('onclick');
+      if (onclickAttr) {
+        const match = onclickAttr.match(/showSection\('(.*?)'\)/);
+        if (match && match[1]) {
+          sectionId = match[1];
+        }
+      }
+      
+      if (sectionId === id) {
+        btn.classList.add('active');
+        btn.style.backgroundColor = '#0066cc';
+        btn.style.fontWeight = 'bold';
+      } else {
+        btn.style.backgroundColor = '';
+        btn.style.fontWeight = '';
+      }
+    });
+    
+    // Se a seção for treinamento, mostrar a subaba padrão
+    if (id === 'treinamento') {
+      window.mostrarSubAbaPerfil('onthejob-yudd', document.querySelector('.btn-subtreinamento'));
+    }
+  };
+  
+  window.toggleDetalhes = function(botao) {
+    console.log('Função toggleDetalhes chamada');
+    const detalhes = botao.nextElementSibling;
+    
+    // Alternar visibilidade
+    if (detalhes.style.display === "block") {
+      detalhes.style.display = "none";
+    } else {
+      detalhes.style.display = "block";
+    }
+  };
+  
+  window.mostrarSubAbaPerfil = function(id, botaoClicado) {
+    console.log('Função mostrarSubAbaPerfil chamada com:', id);
+    // Esconder todas as subabas
+    document.querySelectorAll('.subconteudo-treino').forEach(div => div.style.display = 'none');
+    const subconteudo = document.getElementById(id);
+    if (subconteudo) subconteudo.style.display = 'block';
+    
+    // Atualizar botões ativos
+    document.querySelectorAll('.btn-subtreinamento').forEach(btn => btn.classList.remove('ativo'));
+    if (botaoClicado) botaoClicado.classList.add('ativo');
+  };
+  
+  window.iniciarAssinatura = function(idCanvas, idBotaoLimpar) {
+    console.log('Inicializando assinatura:', idCanvas);
+    const canvas = document.getElementById(idCanvas);
+    if (!canvas) {
+      console.error('Canvas não encontrado:', idCanvas);
+      return;
+    }
+    
+    const ctx = canvas.getContext("2d");
+    let desenhando = false;
+    
+    canvas.addEventListener("mousedown", () => desenhando = true);
+    canvas.addEventListener("mouseup", () => {
+      desenhando = false;
+      ctx.beginPath();
+    });
+    canvas.addEventListener("mousemove", (e) => {
+      if (!desenhando) return;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "black";
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    });
+    
+    const botaoLimpar = document.getElementById(idBotaoLimpar);
+    if (botaoLimpar) {
+      botaoLimpar.addEventListener("click", () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+    }
+  };
+  
+  window.inicializarTodasAssinaturas = function() {
+    console.log('Inicializando todas as assinaturas');
+    
+    // Lista de todas as assinaturas
+    const assinaturas = [
+      ['assinatura-integracao', 'limpar-assinaturaintegracao'],
+      ['assinatura-bpf', 'limpar-assinaturabpf'],
+      ['assinatura-seguranca', 'limpar-assinaturaseguranca'],
+      ['assinatura-epis', 'limpar-assinaturaepis'],
+      ['assinatura-fssc', 'limpar-assinaturafssc'],
+      ['assinatura-iso9001', 'limpar-assinaturaiso9001'],
+      ['assinatura-iso45001', 'limpar-assinaturaiso45001'],
+      ['assinatura-rastreabilidade', 'limpar-assinaturarastreabilidade']
+    ];
+    
+    // Inicializar cada assinatura
+    assinaturas.forEach(([canvasId, limparId]) => {
+      if (document.getElementById(canvasId)) {
+        window.iniciarAssinatura(canvasId, limparId);
+      }
+    });
+  };
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- carregar supabase antes deste script -->
+<script>
+// cria o cliente (usando o global fornecido pelo CDN)
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* === util: detecta canvas vazio === */
+function isCanvasBlank(canvas) {
+  const blank = document.createElement('canvas');
+  blank.width = canvas.width;
+  blank.height = canvas.height;
+  return canvas.toDataURL() === blank.toDataURL();
+}
+
+/* === função que salva a assinatura no Supabase === */
+async function salvarAssinatura(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) {
+    console.error(`Canvas "${canvasId}" não encontrado`);
+    alert('Erro interno: canvas não encontrado.');
+    return;
+  }
+
+  if (isCanvasBlank(canvas)) {
+    alert('Assinatura vazia — desenhe algo antes de salvar.');
+    return;
+  }
+
+  const imagemData = canvas.toDataURL('image/png');
+
+  try {
+    // upsert: considera que "id" é chave primária na tabela "assinaturas"
+    const { data, error } = await supabase
+      .from('assinaturas')
+      .upsert([{ id: canvasId, imagem: imagemData }]);
+
+    if (error) throw error;
+    console.log('Assinatura salva:', data);
+    alert('Assinatura salva com sucesso!');
+  } catch (err) {
+    console.error('Erro ao salvar assinatura:', err);
+    alert('Erro ao salvar assinatura. Verifique o console.');
+  }
+}
+
+/* === conecta os botões (ids no formato: salvar-assinatura-<nome>) === */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll("button[id^='salvar-assinatura']").forEach(btn => {
+    btn.addEventListener('click', () => {
+      // botão: "salvar-assinatura-integracao" -> canvasId "assinatura-integracao"
+      const canvasId = btn.id.replace('salvar-', '');
+      salvarAssinatura(canvasId);
+    });
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="scriptpagfun.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  // Inicializar a página quando o DOM estiver carregado
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM carregado, inicializando página...');
+    
+  
+    // Inicializar funcionalidades da folha de pagamento
+    inicializarFolhaPagamento();
+    
+    // Inicializar funcionalidades de atestado
+    inicializarAtestado();
+    
+    // Mostrar a seção de exames por padrão (ou a última seção visitada)
+    const lastSection = localStorage.getItem('lastSection') || 'exames';
+    window.showSection(lastSection);
+    
+    // Inicializar as assinaturas
+    setTimeout(window.inicializarTodasAssinaturas, 500);
+  });
+  
+  // Inicializar funcionalidades da folha de pagamento
+  function inicializarFolhaPagamento() {
+    console.log('Inicializando folha de pagamento');
+    // Adicionar evento de clique para os cards de folha de pagamento
+    document.querySelectorAll('.folha-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        // Evitar que o clique no botão de download acione o toggle
+        if (e.target.classList.contains('btn-download')) return;
+        
+        const id = this.getAttribute('data-id');
+        const detalhes = document.getElementById('details-' + id);
+        
+        if (detalhes) {
+          if (detalhes.style.display === 'block') {
+            detalhes.style.display = 'none';
+            detalhes.classList.remove('ativo');
+          } else {
+            detalhes.style.display = 'block';
+            detalhes.classList.add('ativo');
+          }
+        }
+      });
+    });
+  }
+  // Inicializar funcionalidades de atestado
+  function inicializarAtestado() {
+    console.log('Inicializando atestado');
+    
+    // Botão para anexar arquivo
+    const btnAnexarArquivo = document.getElementById('btn-anexar-arquivo');
+    const uploadArquivo = document.getElementById('upload-arquivo');
+    
+    if (btnAnexarArquivo && uploadArquivo) {
+      btnAnexarArquivo.addEventListener('click', function() {
+        uploadArquivo.click();
+      });
+      
+      uploadArquivo.addEventListener('change', function(e) {
+        if (this.files.length > 0) {
+          const file = this.files[0];
+          console.log('Arquivo selecionado:', file.name);
+          adicionarArquivoNaLista(file, 'arquivo');
+        }
+      });
+    }
+    
+    // Botão para anexar foto
+    const btnAnexarFoto = document.getElementById('btn-anexar-foto');
+    const uploadFoto = document.getElementById('upload-foto');
+    
+    if (btnAnexarFoto && uploadFoto) {
+      btnAnexarFoto.addEventListener('click', function() {
+        uploadFoto.click();
+      });
+      
+      uploadFoto.addEventListener('change', function(e) {
+        if (this.files.length > 0) {
+          const file = this.files[0];
+          console.log('Foto selecionada:', file.name);
+          adicionarArquivoNaLista(file, 'foto');
+        }
+      });
+    }
+    
+    // Checkbox selecionar tudo
+    const chkSelecionarTudo = document.getElementById('chk-selecionar-tudo');
+    if (chkSelecionarTudo) {
+      chkSelecionarTudo.addEventListener('change', function() {
+        const checkboxes = document.querySelectorAll('#lista-arquivos input[type="checkbox"].sel');
+        checkboxes.forEach(chk => {
+          chk.checked = this.checked;
+        });
+      });
+    }
+    
+    // Botão remover selecionados
+    const btnRemoverSelecionados = document.getElementById('btn-remover-selecionados');
+    if (btnRemoverSelecionados) {
+      btnRemoverSelecionados.addEventListener('click', function() {
+        const selecionados = document.querySelectorAll('#lista-arquivos input[type="checkbox"].sel:checked');
+        if (selecionados.length === 0) {
+          alert('Nenhum arquivo selecionado para remoção.');
+          return;
+        }
+        
+        if (confirm(`Deseja remover ${selecionados.length} arquivo(s)?`)) {
+          selecionados.forEach(chk => {
+            const card = chk.closest('.file-card');
+            if (card) card.remove();
+          });
+          
+          // Desmarcar o checkbox 'selecionar tudo'
+          if (chkSelecionarTudo) chkSelecionarTudo.checked = false;
+        }
+      });
+    }
+  }
+  
+  // Função para adicionar arquivo na lista
+  function adicionarArquivoNaLista(file, tipo) {
+    const listaArquivos = document.getElementById('lista-arquivos');
+    if (!listaArquivos) return;
+    
+    const dataAtual = new Date();
+    const dataFormatada = dataAtual.toLocaleDateString('pt-BR');
+    const horaFormatada = dataAtual.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    
+    const fileCard = document.createElement('div');
+    fileCard.className = 'file-card';
+    
+    // Criar preview
+    const preview = document.createElement('div');
+    preview.className = 'preview';
+    
+    if (tipo === 'foto' && file.type.startsWith('image/')) {
+      const img = document.createElement('img');
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      preview.appendChild(img);
+    } else {
+      preview.innerHTML = '📄';
+    }
+    
+    // Criar info do arquivo
+    const fileInfo = document.createElement('div');
+    fileInfo.className = 'file-info';
+    fileInfo.innerHTML = `
+      <div class="nome">${file.name}</div>
+      <div class="meta">Enviado em ${dataFormatada} às ${horaFormatada} • ${(file.size / 1024).toFixed(1)} KB</div>
+    `;
+    
+    // Criar ações
+    const fileActions = document.createElement('div');
+    fileActions.className = 'file-actions';
+    fileActions.innerHTML = `
+      <input type="checkbox" class="sel" title="Selecionar">
+    `;
+    
+    // Montar o card
+    fileCard.appendChild(preview);
+    fileCard.appendChild(fileInfo);
+    fileCard.appendChild(fileActions);
+    
+    // Adicionar à lista
+    listaArquivos.appendChild(fileCard);
+  }
+  
+  // Fallback para garantir que a página seja inicializada mesmo se o DOMContentLoaded já tiver ocorrido
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    console.log('DOM já carregado, inicializando página com fallback...');
+    setTimeout(function() {
+      const lastSection = localStorage.getItem('lastSection') || 'exames';
+      window.showSection(lastSection);
+      window.inicializarTodasAssinaturas();
+      inicializarFolhaPagamento();
+      inicializarAtestado();
+    }, 500);
+  }
+</script>
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const { createClient } = window.supabase;
+  const SUPABASE_URL = "https://pzhupmatnwilrbzfqkcx.supabase.co"; // seu URL
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6aHVwbWF0bndpbHJiemZxa2N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ5MTAzNDUsImV4cCI6MjA3MDQ4NjM0NX0.A_6P33Zc5OH30E3qRybHqH7Ixt-qCv1BHymSuoqz0n8"; // sua anon key
+  // deixe como propriedade de window — assim qualquer script (console incluso) acessa corretamente
+  window.supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+
+  // ========= UTILIDADES =========
+  function isCanvasBlank(canvas) {
+    const blank = document.createElement('canvas');
+    blank.width = canvas.width;
+    blank.height = canvas.height;
+    return canvas.toDataURL() === blank.toDataURL();
+  }
+  const getDate = id => {
+    const el = document.getElementById(id);
+    return el ? (el.value || null) : null; // manda null se vazio
+  };
+  const getBool = id => {
+    const el = document.getElementById(id);
+    return el ? !!el.checked : null; // true/false quando existe
+  };
+
+  // Campos que esperamos (ajuste só se mudar NO BANCO):
+  const CAMPOS_DATA = Array.from({length: 8}, (_,i) => `dataassinatura${i+1}`);
+  const CAMPOS_CONF  = ['confirmo1','naoconfirmo1','confirmo2','naoconfirmo2','confirmo3','naoconfirmo3'];
+  const CAMPOS_REAL  = Array.from({length: 20}, (_,i) => `realizado${i+7}`);
+
+  function coletarCamposDoDOM() {
+    const obj = {};
+    CAMPOS_DATA.forEach(id => obj[id] = getDate(id));
+    CAMPOS_CONF.forEach(id => obj[id] = getBool(id));
+    CAMPOS_REAL.forEach(id => obj[id] = getBool(id));
+    return obj;
+  }
+
+  // ========= ATUALIZAÇÃO "À PROVA DE COLUNA FALTANDO" =========
+  // 1) garante a linha (id + imagem)
+  // 2) atualiza campo a campo; se alguma coluna não existir, pula e segue
+  async function upsertSeguroAssinatura(id, imagem, campos) {
+    const base = { id, imagem };
+    const { error: e1 } = await supabaseClient
+      .from('assinaturas')
+      .upsert(base, { onConflict: 'id' });
+    if (e1) throw e1;
+
+    // atualiza cada coluna isoladamente para não quebrar o conjunto todo
+    for (const [col, val] of Object.entries(campos)) {
+      const { error } = await supabaseClient
+        .from('assinaturas')
+        .update({ [col]: val })
+        .eq('id', id);
+
+      if (error) {
+        // se a coluna não existe no esquema atual, apenas avisa e continua
+        if (error.code === 'PGRST204') {
+          console.warn(`Coluna ausente (ignorando): ${col}`);
+          continue;
+        }
+        // erro real: para tudo
+        throw error;
+      }
+    }
+  }
+
+  // Substitua sua função antiga por esta
+// Salvar assinatura + data específica (dataassinatura1..8) + confirmos/realizados
+async function salvarAssinaturaComDatas(canvasId) {
+  const sup = window.supabaseClient;
+  if (!sup) { alert('supabaseClient não encontrado'); return; }
+
+  // map: relaciona canvasId -> qual coluna data usar
+  const map = {
+    "assinatura-integracao":  "dataassinatura1",
+    "assinatura-bpf":         "dataassinatura2",
+    "assinatura-seguranca":  "dataassinatura3",
+    "assinatura-epis":       "dataassinatura4",
+    "assinatura-fssc":       "dataassinatura5",
+    "assinatura-iso9001":    "dataassinatura6",
+    "assinatura-iso45001":   "dataassinatura7",
+    "assinatura-rastreabilidade": "dataassinatura8"
+  };
+
+  const confirmsMap = {
+    "assinatura-fssc": { confirm: "confirmo1", nao: "nao_confirmo1" },
+    "assinatura-iso9001": { confirm: "confirmo2", nao: "nao_confirmo2" },
+    "assinatura-iso45001": { confirm: "confirmo3", nao: "nao_confirmo3" }
+  };
+
+  const realizadosPorCanvas = {
+    "assinatura-fssc": ["realizado7","realizado8","realizado9","realizado10","realizado11","realizado12"],
+    "assinatura-iso9001": ["realizado13","realizado14","realizado15","realizado16","realizado17","realizado18"],
+    "assinatura-iso45001": ["realizado19","realizado20","realizado21","realizado22","realizado23","realizado24","realizado25","realizado26"]
+  };
+
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) { alert('Canvas não encontrado: ' + canvasId); return; }
+
+  // detecta canvas em branco
+  const blank = document.createElement('canvas');
+  blank.width = canvas.width; blank.height = canvas.height;
+  const isBlank = canvas.toDataURL() === blank.toDataURL();
+
+  // helpers
+  const hojeIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const getDateDom = id => {
+    const el = document.getElementById(id);
+    return el ? (el.value || null) : undefined;
+  };
+  const getBoolDom = id => {
+    const el = document.getElementById(id);
+    return el ? !!el.checked : undefined;
+  };
+
+  // monta objeto de update (com nomes de colunas que acabamos de criar)
+  const updateObj = {};
+
+  // data específica da assinatura
+  const dataCol = map[canvasId];
+  if (dataCol) {
+    const domId = dataCol; // assumimos que o input tem id igual à coluna (dataassinatura5)
+    const el = document.getElementById(domId);
+    if (el) {
+      if (!el.value) el.value = hojeIso();
+      updateObj[dataCol] = el.value || null;
+    }
+  }
+
+  // confirmos mapeados
+  const confMap = confirmsMap[canvasId];
+  if (confMap) {
+    const confVal = getBoolDom(confMap.confirm);
+    const naoVal = getBoolDom(confMap.nao);
+    if (typeof confVal !== 'undefined') updateObj[confMap.confirm] = confVal;
+    if (typeof naoVal !== 'undefined') updateObj[confMap.nao] = naoVal;
+  }
+
+  // realizados (se houver)
+  const realizados = realizadosPorCanvas[canvasId] || [];
+  for (const rId of realizados) {
+    const v = getBoolDom(rId);
+    if (typeof v !== 'undefined') updateObj[rId] = v;
+  }
+
+  try {
+    // se há imagem desenhada -> upsert base (id+imagem) para criar registro se não existir
+    if (!isBlank) {
+      const imagem = canvas.toDataURL('image/png');
+      const { error: eUp } = await sup.from('assinaturas').upsert({ id: canvasId, imagem }, { onConflict: 'id' });
+      if (eUp) throw eUp;
+    } else {
+      // se canvas em branco -> requer que linha já exista (imagem NOT NULL)
+      const { data: exists, error: eChk } = await sup.from('assinaturas').select('id').eq('id', canvasId).maybeSingle();
+      if (eChk) throw eChk;
+      if (!exists) {
+        alert('Desenhe a assinatura primeiro para criar o registro (imagem obrigatória).');
+        return;
+      }
+    }
+
+    // faz um único update com todas as colunas (se houver)
+    if (Object.keys(updateObj).length > 0) {
+      const { error: eUpd } = await sup.from('assinaturas').update(updateObj).eq('id', canvasId);
+      if (eUpd) throw eUpd;
+    }
+
+    alert('Assinatura e campos salvos com sucesso!');
+    console.log('Saved updateObj:', updateObj);
+  } catch (err) {
+    console.error('Erro ao salvar:', err);
+    alert('Erro ao salvar — ver console.');
+  }
+}
+
+// expõe global para onclick
+window.salvarAssinatura = salvarAssinaturaComDatas;
+
+// Função de logout com notificação bonita
+function sairComNotificacao() {
+  Swal.fire({
+    title: 'Logout realizado!',
+    text: 'Você foi desconectado com sucesso.',
+    icon: 'success',
+    timer: 1500,
+    showConfirmButton: false,
+    timerProgressBar: true
+  }).then(() => {
+    window.location.href = 'index.html';
+  });
+}
+
+// Funções do modal de suporte
+function abrirModalSuporte() {
+  document.getElementById('modalSuporte').style.display = 'block';
+}
+
+function fecharModalSuporte() {
+  document.getElementById('modalSuporte').style.display = 'none';
+}
+
+function submeterSuporte() {
+  const funcionario = document.getElementById('funcionario').value;
+  const matricula = document.getElementById('matricula').value;
+  const email = document.getElementById('email').value;
+  const reclamacao = document.getElementById('reclamacao').value;
+
+  if (!funcionario || !matricula || !email || !reclamacao) {
+    Swal.fire({
+      title: 'Campos obrigatórios',
+      text: 'Por favor, preencha todos os campos.',
+      icon: 'warning',
+      confirmButtonText: 'OK'
+    });
+    return;
+  }
+
+  // Aqui você pode adicionar a lógica para enviar os dados para um servidor
+  Swal.fire({
+    title: 'Sucesso!',
+    text: 'Sua reclamação foi enviada com sucesso!',
+    icon: 'success',
+    timer: 2000,
+    showConfirmButton: false,
+    timerProgressBar: true
+  });
+  
+  // Limpa os campos e fecha o modal
+  document.getElementById('funcionario').value = '';
+  document.getElementById('matricula').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('reclamacao').value = '';
+  fecharModalSuporte();
+}
+
+</script>
+
+</body>
+</html>

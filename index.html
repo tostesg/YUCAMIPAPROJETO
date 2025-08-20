@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+     <title> Yucamipa </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+    <body>
+    <div class="cabeca">
+        <img class="logoyucamipa" src="imagens/logoyucamipa.png" alt="Logo YUCAMIPA">
+        <div class="titulo-yucamipa">
+        <h1>YUCAMIPA x M. Dias Branco</h1>
+        <h4>Conectando você ao futuro do trabalho</h4>   
+         <hr>
+    </div>
+    </div>
+
+       <div class="painel-central">
+        <div class="topo-botoes">
+            <button class="botao entrar" onclick="abrirSelecaoPerfil()">Entrar</button>
+            <button class="botao contato" onclick="alert('Contato: yucamipaferramenta@gmail.com')">Contato</button>
+        </div>
+
+        <div class="info-empresa">
+            <h3>Missão</h3>
+            <p>Oferecer alimentos de qualidade, inovadores, saudáveis, nutritivos, saborosos e com preços competitivos, proporcionando o bem-estar e a felicidade das pessoas.</p>
+
+            <h3>Visão</h3>
+            <p>Ser uma grande empresa de alimentos do Brasil, com presença global, atuação diversificada, crescimento sustentável e respeito às nossas origens.</p>
+
+            <h3>Valores</h3>
+            <ul>
+                <li><strong>Simplicidade</strong>nas relações e na busca por soluções práticas</li>
+                <li><strong>Atitude</strong> para inovar e fazer acontecer</li>
+                <li><strong>Colaboração</strong> para o crescimento do negócio</li>
+                <li><strong>Respeito</strong> às pessoas e ao bem comum</li>
+                <li><strong>Excelência</strong> em tudo que fazemos</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal: Seleção de perfil -->
+    <div id="selecaoPerfil" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('selecaoPerfil')">&times;</span>
+            <h2>Você é:</h2>
+            <button onclick="mostrarLogin('gestor')">Sou Administrador</button>
+            <p></p>
+            <button onclick="mostrarLogin('funcionario')">Sou Funcionário</button>
+        </div>
+    </div>
+
+    <!-- Modal: Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <input type="text" id="usuarioInput" placeholder="Usuário" required>
+            <input type="password" id="senhaInput" placeholder="Senha" required>
+            <button onclick="verificarLogin()">Entrar</button>
+        </div>
+    </div>
+
+
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('registerModal')">&times;</span>
+            <h2>Registrar</h2>
+            <form>
+            <input type="text" placeholder="Nome completo" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="N° celular" required>
+            <input type="text" placeholder="CPF" required>
+            <input type="text" placeholder="Matrícula" required>
+            <input type="password" placeholder="Senha" required>
+            <input type="password" placeholder="Confirmar Senha"required>
+         <button class="botao">Registrar</button>
+         </form>
+       </div>
+    </div>
+
+        <div class="slideshow">
+          <img src="imagens/fundo1.png" class="slide active">
+          <img src="imagens/fundo2.png" class="slide">
+          <img src="imagens/fundo3.png" class="slide">
+        </div>
+        </div>
+   
+
+    <script src="script.js"></script>
+    </body>
+</html>
